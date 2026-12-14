@@ -6,13 +6,13 @@ Chọn địa phương dựa vào cảnh quan, vùng và số tour có thể tha
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#diem-den).
 
-Chưa có route danh mục riêng; trang chủ đã dùng `OverlayTile` cho điểm đến.
+Route `/{locale}/destinations`. Lưới thẻ đọc từ catalog, hiển thị phần giới thiệu và số tour theo đúng mã địa danh.
 
 ## Bố cục và component
 
 Lưới thẻ gồm hình đại diện, tên địa danh, vùng, số tour và lời giới thiệu. Cả thẻ là lối vào danh sách tour theo địa phương.
 
-Thành phần liên quan: `OverlayTile`, `Scene`, `Section`.
+Thành phần liên quan: `DirectoryPage`, `MediaCard`, `Scene`.
 
 ## Hành vi và nghiệp vụ
 

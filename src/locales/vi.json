@@ -31,7 +31,10 @@
     "openMenu": "Mở menu",
     "language": "Ngôn ngữ",
     "skipToContent": "Bỏ qua, tới nội dung chính",
-    "homeLabel": "Ovenote Du lịch, trang chủ"
+    "homeLabel": "Ovenote Du lịch, trang chủ",
+    "destinations": "Điểm đến",
+    "guides": "Cẩm nang",
+    "operators": "Đơn vị lữ hành"
   },
   "footer": {
     "about": "Tour do các doanh nghiệp lữ hành đã xác minh đăng trên Ovenote. Ovenote nhận yêu cầu giữ chỗ và chuyển cho doanh nghiệp gọi xác nhận.",
@@ -348,5 +351,20 @@
     "followup": "Chưa cần thanh toán. Đơn vị lữ hành sẽ gọi xác nhận trong 2 giờ làm việc.",
     "empty": "Chưa có ngày khởi hành mở đặt chỗ.",
     "shortcut": "Xem lịch và giữ chỗ"
+  },
+  "directory": {
+    "destinations": "Khám phá điểm đến",
+    "operators": "Đơn vị lữ hành",
+    "guides": "Cẩm nang du lịch",
+    "related": "Tour đang mở",
+    "all": "Tất cả",
+    "since": "Hoạt động từ {year}",
+    "contact": "Gọi {phone}",
+    "filter": "Lọc tour tại điểm đến",
+    "empty": "Chưa có tour ở đây.",
+    "browse": "Xem tất cả",
+    "verifiedInfo": "Hồ sơ từng đơn vị có địa bàn hoạt động, hotline, các tour đang mở và thông tin xác minh giấy phép.",
+    "partner": "Bạn là đơn vị lữ hành?",
+    "partnerHelp": "Liên hệ cổng du lịch để tìm hiểu cách giới thiệu tour của doanh nghiệp."
   }
 }

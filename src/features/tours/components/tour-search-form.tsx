@@ -51,9 +51,9 @@ export function TourSort({ filters, sortOption }: Props) {
   );
 }
 
-type FilterProps = Props & { destinations: Option[]; months: string[] };
+type FilterProps = Props & { fixedDestination?: string; destinations: Option[]; months: string[] };
 
-function FilterFields({ filters, sortOption, destinations, months }: FilterProps) {
+function FilterFields({ filters, sortOption, destinations, months, fixedDestination }: FilterProps) {
   const t = useTranslations("tours");
   const h = useTranslations("home");
   const id = useId();
@@ -105,19 +105,21 @@ function FilterFields({ filters, sortOption, destinations, months }: FilterProps
           className="h-11.5"
         />
       </div>
-      {fields.map((field) => (
-        <div key={field.name} className="grid min-w-0 gap-2">
-          <Label htmlFor={id + field.name}>{field.label}</Label>
-          <NativeSelect className="w-full" name={field.name} id={id + field.name} defaultValue={filters[field.name]}>
-            <NativeSelectOption value="">{field.all}</NativeSelectOption>
-            {field.options.map(({ id, name }) => (
-              <NativeSelectOption key={id} value={id}>
-                {name}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </div>
-      ))}
+      {fields
+        .filter((field) => !fixedDestination || field.name !== "destination")
+        .map((field) => (
+          <div key={field.name} className="grid min-w-0 gap-2">
+            <Label htmlFor={id + field.name}>{field.label}</Label>
+            <NativeSelect className="w-full" name={field.name} id={id + field.name} defaultValue={filters[field.name]}>
+              <NativeSelectOption value="">{field.all}</NativeSelectOption>
+              {field.options.map(({ id, name }) => (
+                <NativeSelectOption key={id} value={id}>
+                  {name}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          </div>
+        ))}
       <Button type="submit" className="h-11.5 self-end">
         {t("submit")}
       </Button>
@@ -127,7 +129,9 @@ function FilterFields({ filters, sortOption, destinations, months }: FilterProps
 
 export function TourSearchForm(props: FilterProps) {
   const t = useTranslations("tours");
-  const count = Object.values(props.filters).filter(Boolean).length;
+  const count = Object.entries(props.filters).filter(
+    ([key, value]) => value && !(key === "destination" && props.fixedDestination),
+  ).length;
   const fields = <FilterFields key={JSON.stringify(props.filters)} {...props} />;
   return (
     <div className="space-y-2">
@@ -142,7 +146,10 @@ export function TourSearchForm(props: FilterProps) {
         {fields}
       </details>
       {count > 0 && (
-        <Link href="/tours" className="inline-block text-sm font-medium text-primary underline">
+        <Link
+          href={props.fixedDestination ? "/destinations/" + props.fixedDestination : "/tours"}
+          className="inline-block text-sm font-medium text-primary underline"
+        >
           {t("reset")}
         </Link>
       )}

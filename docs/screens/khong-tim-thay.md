@@ -6,13 +6,13 @@ Giúp khách tiếp tục khi mở liên kết tới tour, bài viết hoặc do
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#tour-khong-ton-tai).
 
-Repo có xử lý not-found theo locale và layout trạng thái hệ thống.
+Route `/{locale}/[...rest]`. Đường dẫn không khớp dùng 404 chung. Mã tour, địa danh, bài viết hay doanh nghiệp sai dùng 404 trong đúng chuyên mục với nút quay về danh sách tương ứng.
 
 ## Bố cục và component
 
-Một tiêu đề rõ, giải thích ngắn rằng nội dung có thể đã gỡ và liên kết xem tất cả tour.
+Một tiêu đề rõ, giải thích ngắn rằng nội dung có thể đã gỡ và liên kết về danh sách của chuyên mục, hoặc về trang chủ khi URL nằm ngoài các chuyên mục.
 
-Thành phần liên quan: `StatusPage`, `PageHeader`, `TextLink`.
+Thành phần liên quan: `CatalogNotFound`, `StatusPage`, `Button`.
 
 ## Hành vi và nghiệp vụ
 

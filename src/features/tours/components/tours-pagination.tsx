@@ -6,13 +6,13 @@ import { Button } from "@/shared/ui/button";
 
 import { tourListQuery, type TourFilters } from "../types/tour";
 
-type Props = { page: number; totalPages: number; filters: TourFilters; sortOption: string };
+type Props = { pathname?: string; page: number; totalPages: number; filters: TourFilters; sortOption: string };
 
-export function ToursPagination({ page, totalPages, filters, sortOption }: Props) {
+export function ToursPagination({ pathname = "/tours", page, totalPages, filters, sortOption }: Props) {
   const t = useTranslations("tours");
   if (totalPages <= 1) return null;
   const href = (target: number) => ({
-    pathname: "/tours" as const,
+    pathname,
     query: tourListQuery({ ...filters, sortOption, page: target }),
   });
 

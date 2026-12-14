@@ -29,6 +29,16 @@ function countTours(match: (tour: MockTour) => boolean): number {
 
 /** Public content, read on the server for search engines from the mock catalogue (`src/mock-data`). */
 export const homeServerApi = {
+  async directory() {
+    return {
+      destinations: destinations.map((d) => ({ ...d, tourCount: countTours((t) => t.destinationId === d.id) })),
+      operators: operators.map((o) => ({ ...o, tourCount: countTours((t) => t.operatorId === o.id) })),
+      posts: [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+    };
+  },
+  async related(field: "operatorId" | "destinationId", id: string) {
+    return tours.filter((t) => t[field] === id).map(toHomeTour);
+  },
   async load(): Promise<HomeData> {
     const upcoming = [...tours].sort(
       (a, b) => Date.parse(nextDeparture(a)?.date ?? "9999-12-31") - Date.parse(nextDeparture(b)?.date ?? "9999-12-31"),

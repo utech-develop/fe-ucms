@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Link } from "@/shared/i18n/navigation";
 import { Breadcrumb } from "@/shared/ui/breadcrumb";
 import { FactGrid } from "@/shared/ui/fact-grid";
 import { Monogram } from "@/shared/ui/monogram";
@@ -24,7 +25,9 @@ export async function TourDetailPage({ id }: { id: string }) {
       {tour.operator && (
         <div className="flex flex-wrap items-center gap-2">
           <Monogram size="xs" text={tour.operator.shortName} color={tour.operator.brandColor} />
-          <strong>{tour.operator.name}</strong>
+          <Link className="font-bold underline" href={`/operators/${tour.operatorId}`}>
+            {tour.operator.name}
+          </Link>
           {tour.operator.licenceVerified && <VerifiedBadge>{t("home.licenceVerified")}</VerifiedBadge>}
         </div>
       )}

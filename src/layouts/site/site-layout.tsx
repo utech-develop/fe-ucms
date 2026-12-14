@@ -15,13 +15,16 @@ async function SiteHeader() {
   const t = await getTranslations("nav");
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="site-wrap flex min-h-16 flex-wrap items-center gap-x-7 gap-y-3 max-[760px]:pt-2">
+      <div className="site-wrap flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 max-[760px]:justify-between max-[760px]:gap-x-1 max-[760px]:pt-2">
         <Logo label={t("homeLabel")} />
         <nav
           aria-label={t("main")}
           className="flex flex-1 scrollbar-none gap-x-5.5 gap-y-1 overflow-x-auto max-[760px]:order-3 max-[760px]:basis-full"
         >
           <NavLink href="/tours">{t("tours")}</NavLink>
+          <NavLink href="/destinations">{t("destinations")}</NavLink>
+          <NavLink href="/guides">{t("guides")}</NavLink>
+          <NavLink href="/operators">{t("operators")}</NavLink>
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <Button asChild variant="outline" size="xl" className="max-[760px]:h-10 max-[760px]:px-3.5">

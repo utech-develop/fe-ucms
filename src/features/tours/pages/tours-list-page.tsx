@@ -9,8 +9,14 @@ import { parseTourListParams, TOUR_FILTER_DEFAULTS } from "../types/tour";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-export async function ToursListPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const params = parseTourListParams(await searchParams);
+export async function ToursListPage({
+  searchParams,
+  destination,
+}: {
+  searchParams: Promise<SearchParams>;
+  destination?: string;
+}) {
+  const params = parseTourListParams({ ...(await searchParams), ...(destination ? { destination } : {}) });
   const [t, data, options] = await Promise.all([
     getTranslations("tours"),
     toursServerApi.list(params),
@@ -18,9 +24,9 @@ export async function ToursListPage({ searchParams }: { searchParams: Promise<Se
   ]);
   const controls = { filters: params.filters ?? TOUR_FILTER_DEFAULTS, sortOption: params.sortOption };
   return (
-    <div className="mx-auto max-w-[1100px] space-y-6">
-      <PageHeader title={t("title")} />
-      <TourSearchForm {...controls} {...options} />
+    <div className="mx-auto max-w-275 space-y-6">
+      {!destination && <PageHeader title={t("title")} />}
+      <TourSearchForm fixedDestination={destination} {...controls} {...options} />
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p aria-live="polite" className="font-bold">
@@ -39,7 +45,12 @@ export async function ToursListPage({ searchParams }: { searchParams: Promise<Se
         ) : (
           <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
         )}
-        <ToursPagination page={data.page} totalPages={data.totalPages} {...controls} />
+        <ToursPagination
+          pathname={destination ? "/destinations/" + destination : "/tours"}
+          page={data.page}
+          totalPages={data.totalPages}
+          {...controls}
+        />
       </div>
     </div>
   );

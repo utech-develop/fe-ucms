@@ -6,13 +6,13 @@ Chọn bài theo nhu cầu tìm hiểu trước khi đi.
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#cam-nang).
 
-Chưa có route riêng; `PostCard` đã xuất hiện ở trang chủ.
+Route `/{locale}/guides`. Các chip chuyên mục là liên kết GET chia sẻ được. Thẻ mở bài qua mã bài viết.
 
 ## Bố cục và component
 
 Tiêu đề, nhóm chip chuyên mục và lưới bài. Thẻ có hình, chuyên mục, tiêu đề, tóm tắt, ngày đăng và số phút đọc.
 
-Thành phần liên quan: `Chip`, `PostCard`, `MediaCard`, `Scene`, `MetaList`.
+Thành phần liên quan: `DirectoryPage`, `Chip`, `PostCard`.
 
 ## Hành vi và nghiệp vụ
 

@@ -6,13 +6,13 @@ Kiểm tra nhà tổ chức trước khi chọn tour hoặc liên hệ.
 
 Mẫu điều hướng trong prototype `#dn-{id}`.
 
-Chưa có route hồ sơ đơn vị.
+Route `/{locale}/operators/[id]`. Hồ sơ mở từ thẻ doanh nghiệp và chi tiết tour. Hotline bấm gọi, năm hoạt động và tour đang mở lấy theo cùng mã đơn vị.
 
 ## Bố cục và component
 
 Biểu trưng lớn, tên, thành phố, năm bắt đầu hoạt động, huy hiệu, hotline, đoạn giới thiệu và danh sách tour của doanh nghiệp.
 
-Thành phần liên quan: `Monogram`, `VerifiedBadge`, `MediaCard`, `MetaList`, `Price`.
+Thành phần liên quan: `DirectoryDetail`, `Monogram`, `VerifiedBadge`, `UpcomingTourCard`.
 
 ## Hành vi và nghiệp vụ
 

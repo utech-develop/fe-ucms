@@ -6,13 +6,13 @@ Giúp đọc nội dung về một địa danh rồi tìm chuyến liên quan.
 
 Mẫu điều hướng trong prototype `#bai-{id}`.
 
-Chưa có route bài viết.
+Route `/{locale}/guides/[id]`. Bài mẫu đã có đoạn dẫn và nội dung đọc theo địa danh. Cuối bài hiển thị các tour của đúng điểm đến. Mã không tồn tại có liên kết quay về cẩm nang.
 
 ## Bố cục và component
 
 Breadcrumb, tiêu đề, ngày đăng, thời gian đọc, địa danh, hình ngang, đoạn dẫn, thân bài một cột và tour liên quan cuối bài. Prototype dành thân bài cho nội dung CMS, cỡ chữ mẫu 17 px và dòng dưới 70 ký tự.
 
-Thành phần liên quan: `Breadcrumb`, `Scene`, `MediaCard`, `Price`, `Section`.
+Thành phần liên quan: `DirectoryDetail`, `Breadcrumb`, `Scene`, `UpcomingTourCard`.
 
 ## Hành vi và nghiệp vụ
 

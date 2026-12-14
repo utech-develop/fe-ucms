@@ -23,6 +23,7 @@ export async function HomePage() {
 
 function HomeView({ data, months }: { data: HomeData; months: ReturnType<typeof upcomingMonths> }) {
   const t = useTranslations("home");
+  const directory = useTranslations("directory");
   const { destinations, upcoming, posts, operators } = data;
 
   return (
@@ -40,12 +41,12 @@ function HomeView({ data, months }: { data: HomeData; months: ReturnType<typeof 
       </section>
 
       {destinations?.length ? (
-        <Section title={t("popularTitle")}>
+        <Section title={t("popularTitle")} action={<TextLink href="/destinations">{directory("browse")}</TextLink>}>
           <ul className="grid grid-cols-3 gap-3 min-[961px]:grid-cols-6">
             {destinations.map((destination, index) => (
               <li key={destination.id}>
                 <OverlayTile
-                  href={`/tours?destination=${destination.id}`}
+                  href={`/destinations/${destination.id}`}
                   media={<Scene destinationId={destination.id} variant={index % 2} uid={`dest-${destination.id}`} />}
                   title={destination.name}
                   subtitle={t("destinationMeta", { count: destination.tourCount, area: destination.area })}
@@ -88,7 +89,7 @@ function HomeView({ data, months }: { data: HomeData; months: ReturnType<typeof 
       </Section>
 
       {posts?.length ? (
-        <Section tone="alt" title={t("guidesTitle")}>
+        <Section tone="alt" title={t("guidesTitle")} action={<TextLink href="/guides">{directory("browse")}</TextLink>}>
           <ul className="grid gap-5 min-[601px]:grid-cols-2 min-[961px]:grid-cols-3">
             {posts.map((post, index) => (
               <li key={post.id}>
@@ -100,7 +101,7 @@ function HomeView({ data, months }: { data: HomeData; months: ReturnType<typeof 
       ) : null}
 
       {operators?.length ? (
-        <Section title={t("operatorsTitle")}>
+        <Section title={t("operatorsTitle")} action={<TextLink href="/operators">{directory("browse")}</TextLink>}>
           <ul className="grid grid-cols-2 gap-4 min-[961px]:grid-cols-4">
             {operators.map((operator) => (
               <li key={operator.id}>

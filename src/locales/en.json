@@ -31,7 +31,10 @@
     "openMenu": "Open menu",
     "language": "Language",
     "skipToContent": "Skip to main content",
-    "homeLabel": "Ovenote Travel, home"
+    "homeLabel": "Ovenote Travel, home",
+    "destinations": "Destinations",
+    "guides": "Travel guides",
+    "operators": "Operators"
   },
   "footer": {
     "about": "Tours on Ovenote are listed by verified travel companies. Ovenote takes your booking request and passes it to the company, which calls you to confirm.",
@@ -348,5 +351,20 @@
     "followup": "No payment is due now. The operator will call within two working hours to confirm.",
     "empty": "No departures are currently open for booking.",
     "shortcut": "View dates and book"
+  },
+  "directory": {
+    "destinations": "Explore destinations",
+    "operators": "Tour operators",
+    "guides": "Travel guides",
+    "related": "Available tours",
+    "all": "All",
+    "since": "Operating since {year}",
+    "contact": "Call {phone}",
+    "filter": "Filter tours here",
+    "empty": "No tours available here yet.",
+    "browse": "View all",
+    "verifiedInfo": "Operator profiles include their location, hotline, available tours and licence verification.",
+    "partner": "Are you a tour operator?",
+    "partnerHelp": "Contact the travel portal about listing your tours."
   }
 }

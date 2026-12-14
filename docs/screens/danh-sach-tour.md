@@ -6,7 +6,7 @@ So sánh đồng thời ngân sách, lịch đi và nhà tổ chức trước kh
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#tour).
 
-Route `/{locale}/tours`, feature `tours`. Bản repo dùng lưới `TourCard`, bộ lọc thu gọn trên mobile và phân trang; thẻ mở trang chi tiết theo mã tour.
+Route `/{locale}/tours`, feature `tours`. Bản repo dùng lưới `TourCard`, bộ lọc thu gọn trên mobile và phân trang; thẻ mở trang chi tiết theo mã tour. Trang địa danh dùng lại bộ lọc và phân trang, giữ điểm đến trong đường dẫn.
 
 ## Bố cục và component
 

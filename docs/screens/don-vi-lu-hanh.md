@@ -6,13 +6,13 @@ Giúp khách tìm đúng công ty và hiểu ý nghĩa của dấu xác minh.
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#doanh-nghiep).
 
-Chưa có route riêng; `OperatorCard` đã có ở trang chủ.
+Route `/{locale}/operators`. Liệt kê đơn vị từ catalog cùng địa bàn, số tour và trạng thái xác minh. Nhấn thẻ để mở hồ sơ.
 
 ## Bố cục và component
 
 Lời giới thiệu về kiểm tra giấy phép, lưới doanh nghiệp với biểu trưng, tên, địa bàn, số tour và huy hiệu. Cuối trang có khối giới thiệu cho doanh nghiệp muốn tham gia.
 
-Thành phần liên quan: `OperatorCard`, `Monogram`, `VerifiedBadge`, `Section`.
+Thành phần liên quan: `DirectoryPage`, `OperatorCard`, `VerifiedBadge`.
 
 ## Hành vi và nghiệp vụ
 

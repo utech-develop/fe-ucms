@@ -12,6 +12,7 @@ export function PostCard({ post, index }: { post: HomePost; index: number }) {
   const headingId = `home-post-${post.id}`;
   return (
     <MediaCard
+      href={`/guides/${post.id}`}
       labelledBy={headingId}
       tag={post.category}
       media={<Scene destinationId={post.destinationId} variant={(index + 1) % 3} uid={headingId} />}

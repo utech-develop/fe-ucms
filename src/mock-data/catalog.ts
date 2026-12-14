@@ -26,13 +26,16 @@ export type MockTour = {
   departures: MockDeparture[];
 };
 
-export type MockDestination = { id: string; name: string; area: string };
+export type MockDestination = { id: string; name: string; intro: string; area: string };
 
 export type MockOperator = {
   id: string;
   name: string;
   shortName: string;
   city: string;
+  since: number;
+  hotline: string;
+  about: string;
   licenceVerified: boolean;
   brandColor: string;
 };
@@ -44,21 +47,62 @@ export type MockPost = {
   category: string;
   publishedAt: string;
   readingMinutes: number;
+  paragraphs: string[];
   summary: string;
 };
 
 /** Most booked first. */
 export const destinations: MockDestination[] = [
-  { id: "halong", name: "Hạ Long", area: "Quảng Ninh" },
-  { id: "sapa", name: "Sa Pa", area: "Lào Cai" },
-  { id: "hoian", name: "Hội An", area: "Quảng Nam" },
-  { id: "dalat", name: "Đà Lạt", area: "Lâm Đồng" },
-  { id: "phuquoc", name: "Phú Quốc", area: "Kiên Giang" },
-  { id: "hanoi", name: "Hà Nội", area: "Hà Nội" },
-  { id: "ninhbinh", name: "Ninh Bình", area: "Ninh Bình" },
-  { id: "hue", name: "Huế", area: "Thừa Thiên Huế" },
-  { id: "cantho", name: "Cần Thơ", area: "Cần Thơ" },
-  { id: "hagiang", name: "Hà Giang", area: "Hà Giang" },
+  {
+    id: "halong",
+    intro: "Vịnh với gần hai nghìn đảo đá vôi, đi du thuyền, chèo kayak hang Luồn, ngủ đêm trên vịnh.",
+    name: "Hạ Long",
+    area: "Quảng Ninh",
+  },
+  {
+    id: "sapa",
+    intro: "Ruộng bậc thang, bản làng người Mông, Dao và đỉnh Fansipan. Đẹp nhất mùa lúa chín tháng 9.",
+    name: "Sa Pa",
+    area: "Lào Cai",
+  },
+  {
+    id: "hoian",
+    intro: "Phố cổ đèn lồng, chùa Cầu, làng gốm Thanh Hà và biển An Bàng cách 4 km.",
+    name: "Hội An",
+    area: "Quảng Nam",
+  },
+  {
+    id: "dalat",
+    intro: "Thành phố cao nguyên mát quanh năm, đồi thông, hồ Tuyền Lâm và chợ đêm.",
+    name: "Đà Lạt",
+    area: "Lâm Đồng",
+  },
+  {
+    id: "phuquoc",
+    intro: "Đảo ngọc với bãi Sao, cáp treo Hòn Thơm, làng chài Hàm Ninh và hoàng hôn Dinh Cậu.",
+    name: "Phú Quốc",
+    area: "Kiên Giang",
+  },
+  {
+    id: "hanoi",
+    intro: "Hồ Gươm, phố cổ 36 phố phường, Văn Miếu và ẩm thực đường phố.",
+    name: "Hà Nội",
+    area: "Hà Nội",
+  },
+  {
+    id: "ninhbinh",
+    intro: "Đi thuyền qua Tràng An và ngắm Tam Cốc từ Hang Múa.",
+    name: "Ninh Bình",
+    area: "Ninh Bình",
+  },
+  { id: "hue", intro: "Khám phá Đại Nội, lăng tẩm và sông Hương.", name: "Huế", area: "Thừa Thiên Huế" },
+  {
+    id: "cantho",
+    intro: "Khởi hành sớm đến chợ nổi Cái Răng và những miệt vườn ven sông.",
+    name: "Cần Thơ",
+    area: "Cần Thơ",
+  },
+  { id: "hagiang", intro: "Qua đèo Mã Pí Lèng, cao nguyên đá và phố cổ Đồng Văn.", name: "Hà Giang", area: "Hà Giang" },
 ];
 
 export const operators: MockOperator[] = [
@@ -67,6 +111,9 @@ export const operators: MockOperator[] = [
     name: "Du lịch Xanh Travel",
     shortName: "XT",
     city: "Hà Nội",
+    since: 2016,
+    hotline: "024 3936 8899",
+    about: "Chuyên tour miền Bắc và du thuyền Hạ Long, đoàn nhỏ dưới 30 khách.",
     licenceVerified: true,
     brandColor: "#12623F",
   },
@@ -75,6 +122,9 @@ export const operators: MockOperator[] = [
     name: "Lữ hành Mây Trắng",
     shortName: "MT",
     city: "Lào Cai",
+    since: 2012,
+    hotline: "0214 387 2211",
+    about: "Tour trekking Sa Pa, Hà Giang do hướng dẫn viên người địa phương dẫn.",
     licenceVerified: true,
     brandColor: "#2F6FA8",
   },
@@ -83,6 +133,9 @@ export const operators: MockOperator[] = [
     name: "Sóng Biển Tours",
     shortName: "SB",
     city: "TP. Hồ Chí Minh",
+    since: 2018,
+    hotline: "028 3822 5566",
+    about: "Tour biển đảo phía Nam: Phú Quốc, Côn Đảo, Nam Du.",
     licenceVerified: true,
     brandColor: "#0F7A73",
   },
@@ -91,6 +144,9 @@ export const operators: MockOperator[] = [
     name: "Hành trình Phương Nam",
     shortName: "PN",
     city: "Đà Nẵng",
+    since: 2014,
+    hotline: "0236 381 4455",
+    about: "Tour miền Trung và Tây Nguyên, nhận đoàn công ty và MICE.",
     licenceVerified: true,
     brandColor: "#9A6416",
   },
@@ -99,6 +155,10 @@ export const operators: MockOperator[] = [
 export const posts: MockPost[] = [
   {
     id: "mua-lua-sapa",
+    paragraphs: [
+      "Lao Chải và Tả Van phù hợp cho một buổi đi bộ dài giữa ruộng bậc thang. Hỏi hướng dẫn viên về tình trạng đường và thời điểm gặt trước khi chọn ngày đi.",
+      "Nếu muốn kết hợp Fansipan, dành riêng một ngày cho cáp treo. Mang giày bám tốt và áo khoác nhẹ cho buổi sáng.",
+    ],
     title: "Mùa lúa chín Sa Pa: đi tháng nào, ở bản nào",
     destinationId: "sapa",
     category: "Mùa đẹp",
@@ -109,6 +169,10 @@ export const posts: MockPost[] = [
   },
   {
     id: "an-gi-hoian",
+    paragraphs: [
+      "Bắt đầu buổi sáng với bánh bao bánh vạc, dành bữa trưa cho cơm gà và ghé hàng chè khi đi bộ qua phố cổ.",
+      "Chọn các điểm ăn gần nhau để dành thời gian cho chùa Cầu và bờ sông. Hỏi giá và khẩu phần trước khi gọi cho cả nhóm.",
+    ],
     title: "Ăn gì ở Hội An ngoài cao lầu và bánh mì",
     destinationId: "hoian",
     category: "Ẩm thực",
@@ -118,6 +182,10 @@ export const posts: MockPost[] = [
   },
   {
     id: "du-thuyen-halong",
+    paragraphs: [
+      "So tuyến tham quan trước khi so hạng cabin. Hỏi nhà tổ chức tên hang, thời gian chèo kayak và vị trí tàu neo qua đêm.",
+      "Kiểm tra các bữa ăn, phí tham quan, đồ uống và phụ thu phòng đơn trong phần giá bao gồm. Đối chiếu giờ xe đón với giờ trở về Hà Nội.",
+    ],
     title: "Chọn du thuyền Hạ Long: vịnh Hạ Long hay Lan Hạ?",
     destinationId: "halong",
     category: "Kinh nghiệm",
@@ -127,6 +195,10 @@ export const posts: MockPost[] = [
   },
   {
     id: "phuquoc-mua-kho",
+    paragraphs: [
+      "Dành một ngày cho hành trình cano và một buổi cho bãi Sao. Trước khi đi, kiểm tra với đơn vị tổ chức về điều kiện biển và lịch cáp treo.",
+      "Chuẩn bị túi khô, đồ thay và nước uống. Nếu đi cùng trẻ, hỏi về áo phao đúng cỡ và thời gian di chuyển giữa các đảo.",
+    ],
     title: "Phú Quốc mùa khô: từ tháng 11 đến tháng 4",
     destinationId: "phuquoc",
     category: "Mùa đẹp",
