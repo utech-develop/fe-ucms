@@ -366,5 +366,34 @@
     "verifiedInfo": "Hồ sơ từng đơn vị có địa bàn hoạt động, hotline, các tour đang mở và thông tin xác minh giấy phép.",
     "partner": "Bạn là đơn vị lữ hành?",
     "partnerHelp": "Liên hệ cổng du lịch để tìm hiểu cách giới thiệu tour của doanh nghiệp."
+  },
+  "reservation": {
+    "phone": "Số điện thoại",
+    "name": "Họ và tên"
+  },
+  "profile": {
+    "title": "Thông tin liên hệ",
+    "hint": "Điền trước thông tin cho lần gửi yêu cầu tiếp theo trong thẻ này.",
+    "saved": "Đã lưu thông tin liên hệ.",
+    "skip": "Xem chuyến đi của tôi"
+  },
+  "authPreview": {
+    "title": "Xem thử đăng nhập",
+    "description": "Bản mẫu giao diện. Thông tin chỉ dùng trong màn thử; không gửi SMS hay tạo phiên đăng nhập.",
+    "method": "Chọn phương thức",
+    "go": "Tiếp tục với {provider}",
+    "phone": "Số điện thoại thử nghiệm",
+    "sms": "Thử xác thực số điện thoại",
+    "otp": "Mã xác thực",
+    "hint": "Mã thử nghiệm cho {phone}: 123456",
+    "wrong": "Mã chưa đúng. Nhập mã thử nghiệm gồm sáu chữ số.",
+    "allow": "Đồng ý và tiếp tục",
+    "consent": "Trong bản thật, {provider} sẽ hỏi quyền chia sẻ tên và thông tin liên hệ đã chọn với ứng dụng.",
+    "back": "Chọn phương thức khác",
+    "finish": "Hoàn tất hồ sơ mẫu",
+    "skip": "Bỏ qua",
+    "done": "Đã hoàn tất trải nghiệm mẫu",
+    "actual": "Đăng nhập bằng tài khoản",
+    "confirm": "Xác nhận mã"
   }
 }

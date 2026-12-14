@@ -22,6 +22,7 @@ import { maskEmail } from "@/shared/utils/format";
 
 export function UserMenu() {
   const t = useTranslations("nav");
+  const profile = useTranslations("profile");
   const locale = useLocale();
   const pathname = usePathname();
   const { user, status } = useCurrentUser();
@@ -50,6 +51,9 @@ export function UserMenu() {
           <p className="truncate text-xs font-normal text-muted-foreground">{maskEmail(user.email)}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href="/account/profile">{profile("title")}</Link>
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/account/bookings">
             <TicketIcon aria-hidden="true" />

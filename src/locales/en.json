@@ -366,5 +366,34 @@
     "verifiedInfo": "Operator profiles include their location, hotline, available tours and licence verification.",
     "partner": "Are you a tour operator?",
     "partnerHelp": "Contact the travel portal about listing your tours."
+  },
+  "reservation": {
+    "phone": "Phone number",
+    "name": "Full name"
+  },
+  "profile": {
+    "title": "Contact profile",
+    "hint": "Prefill your next reservation request in this tab.",
+    "saved": "Contact details saved.",
+    "skip": "View my trips"
+  },
+  "authPreview": {
+    "title": "Sign-in preview",
+    "description": "Interface preview. Details stay on this screen. No SMS is sent and no sign-in session is created.",
+    "method": "Choose a method",
+    "go": "Continue with {provider}",
+    "phone": "Demo phone number",
+    "sms": "Try phone verification",
+    "otp": "Verification code",
+    "hint": "Demo code for {phone}: 123456",
+    "wrong": "Incorrect code. Enter the six-digit demo code.",
+    "allow": "Allow and continue",
+    "consent": "In the integrated flow, {provider} would ask permission to share your name and selected contact details.",
+    "back": "Choose another method",
+    "finish": "Complete demo profile",
+    "skip": "Skip",
+    "done": "Preview complete",
+    "actual": "Sign in with your account",
+    "confirm": "Verify code"
   }
 }

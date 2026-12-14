@@ -1,14 +1,15 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { safeCallbackUrl } from "@/shared/auth";
-import { localizePath } from "@/shared/i18n/routing";
+import { useRouter } from "@/shared/i18n/navigation";
+import { splitLocale, localizePath } from "@/shared/i18n/routing";
 import { Button } from "@/shared/ui/button";
 import { FieldGroup } from "@/shared/ui/field";
 import { TextField } from "@/shared/ui/form/form-fields";
@@ -28,6 +29,8 @@ export function LoginForm() {
   const t = useTranslations("auth.login");
   const tv = useTranslations("validation");
   const locale = useLocale();
+  const router = useRouter();
+  const { update } = useSession();
   const searchParams = useSearchParams();
   const callbackUrl = safeCallbackUrl(searchParams.get("callbackUrl"), localizePath("/", locale));
   const [error, setError] = useState(() => errorKey(searchParams.get("error")));
@@ -45,8 +48,11 @@ export function LoginForm() {
       setError(errorKey(result?.error ?? "unavailable"));
       return;
     }
-    // Full navigation so server-rendered parts pick up the new session cookie.
-    window.location.assign(callbackUrl);
+    await update();
+    const target = new URL(callbackUrl, window.location.origin);
+    const destination = splitLocale(target.pathname);
+    router.replace(destination.pathname + target.search + target.hash, { locale: destination.locale });
+    router.refresh();
   }
 
   return (

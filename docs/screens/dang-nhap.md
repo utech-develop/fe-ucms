@@ -6,13 +6,13 @@ Xác thực để xem chuyến và gắn tiến trình khám phá với tài kho
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#dang-nhap).
 
-Route `/{locale}/login` dùng `LoginForm` với Credentials và NextAuth v4. Phương án OAuth tương lai tuân theo ADR 0011; nhà cung cấp và hợp đồng tích hợp còn mở.
+Route `/{locale}/login`. Đăng nhập Credentials với NextAuth v4 theo ADR 0002 và 0011, trả về tác vụ ban đầu. Tại /account/profile, khách có thể bổ sung tên và điện thoại để điền lần gửi yêu cầu sau. Hồ sơ lưu theo tài khoản trong bộ nhớ tab. Route dev `/login/preview` cho thử các bước chọn Google/Facebook/Zalo, xem đồng ý chia sẻ, nhập số, OTP sáu chữ số và hoàn tất/bỏ qua hồ sơ. Màn này không gửi dữ liệu cho nhà cung cấp và không tạo phiên. Việc triển khai nhà cung cấp OAuth và SMS/OTP cần hợp đồng xác thực thực tế.
 
 ## Bố cục và component
 
 Prototype có màn chọn Google/Facebook/Zalo hoặc điện thoại, xác nhận chia sẻ, nhập OTP, bổ sung hồ sơ và trạng thái đã đăng nhập. Các bước là trạng thái của cùng hành trình.
 
-Thành phần liên quan: `LoginForm`, `TextField`, `Button`, `Callout`, `AuthLayout`.
+Thành phần liên quan: `LoginForm`, `ProfilePage`, `SignInPreview`, `TextField`.
 
 ## Hành vi và nghiệp vụ
 
