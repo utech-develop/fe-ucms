@@ -27,3 +27,10 @@ export function distanceKm(lat: number, lon: number, place: { lat: number; lon: 
     Math.cos(lat * rad) * Math.cos(place.lat * rad) * Math.sin(((place.lon - lon) * rad) / 2) ** 2;
   return 12742 * Math.asin(Math.min(1, Math.sqrt(chord)));
 }
+
+export function rankTravellers<T extends { score: number; last: string }>(entries: T[]) {
+  return entries
+    .filter((player) => player.score > 0)
+    .sort((a, b) => b.score - a.score || a.last.localeCompare(b.last))
+    .map((player, index) => ({ ...player, rank: index + 1 }));
+}

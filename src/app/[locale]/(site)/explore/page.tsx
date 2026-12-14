@@ -11,7 +11,12 @@ export default async function Page() {
   const data = await exploreCatalog();
   return (
     <PageContainer>
-      <MapPage places={data.places} outline={data.outline} demo={getServerEnv().APP_ENV === "dev"} />
+      <MapPage
+        places={data.places}
+        scores={data.players.map((p) => ({ score: p.all, last: p.last }))}
+        outline={data.outline}
+        demo={getServerEnv().APP_ENV === "dev"}
+      />
     </PageContainer>
   );
 }

@@ -9,7 +9,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { Panel, PanelBody } from "@/shared/ui/panel";
 import type { ExploreCatalog } from "../api/explore.server";
 import { useProgress } from "../components/use-progress";
-import type { Avatar } from "../types/explorer";
+import { rankTravellers, type Avatar } from "../types/explorer";
 import { Portrait } from "../components/avatar";
 
 export function RankingPage({
@@ -60,10 +60,7 @@ export function RankingPage({
       avatar: current.avatar,
       regions: badges,
     });
-  const rows = entries
-    .filter((p) => p.score > 0)
-    .sort((a, b) => b.score - a.score || a.last.localeCompare(b.last))
-    .map((p, i) => ({ ...p, rank: i + 1 }));
+  const rows = rankTravellers(entries);
   const me = rows.find((p) => p.mine);
   const visible = rows.filter((p) => p.rank <= 10 || p.mine);
   return (

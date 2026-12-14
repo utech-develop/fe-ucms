@@ -9,16 +9,18 @@ import { Panel, PanelBody } from "@/shared/ui/panel";
 import { Chip } from "@/shared/ui/chip";
 import { formatDate } from "@/shared/utils/format";
 import type { ExploreCatalog } from "../api/explore.server";
-import { distanceKm, empty } from "../types/explorer";
+import { distanceKm, empty, rankTravellers } from "../types/explorer";
 import { useProgress } from "../components/use-progress";
 import { Portrait } from "../components/avatar";
 
 export function MapPage({
   places,
+  scores,
   outline,
   demo,
 }: {
   places: ExploreCatalog["places"];
+  scores: { score: number; last: string }[];
   outline: string;
   demo: boolean;
 }) {
@@ -31,6 +33,13 @@ export function MapPage({
     [message, setMessage] = useState("");
   const selected = places.find((p) => p.id === chosen) ?? places[0];
   const total = Object.keys(current.visits).length;
+  const last = Object.values(current.visits).sort().at(-1);
+  const ownRank =
+    user && last
+      ? rankTravellers([...scores.map((p) => ({ ...p, mine: false })), { score: total, last, mine: true }]).find(
+          (p) => p.mine,
+        )?.rank
+      : undefined;
   function unlock(id: string) {
     const place = places.find((p) => p.id === id)!;
     setChosen(id);
@@ -135,6 +144,7 @@ export function MapPage({
                 {t("ranking")}
               </Link>
             </div>
+            {user && <p>{ownRank ? t("yourRank", { rank: ownRank }) : t("first")}</p>}
             {!user && (
               <Link
                 className="text-sm text-primary underline"
@@ -158,14 +168,18 @@ export function MapPage({
         <h2 className="text-2xl font-bold">{t("region")}</h2>
         <p className="mb-4 text-muted-foreground">{t("head")}</p>
         <div className="grid gap-4 md:grid-cols-3">
-          {(["bac", "trung", "nam"] as const).map((region) => (
-            <Panel key={region}>
-              <PanelBody>
-                <h3 className="font-bold">{t(region)}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {places
-                    .filter((p) => p.region === region)
-                    .map((p) => (
+          {(["bac", "trung", "nam"] as const).map((region) => {
+            const landmarks = places.filter((place) => place.region === region);
+            const visited = landmarks.filter((place) => current.visits[place.id]).length;
+            return (
+              <Panel key={region}>
+                <PanelBody>
+                  <h3 className="font-bold">{t(region)}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t("progress", { count: visited, total: landmarks.length })}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {landmarks.map((p) => (
                       <Chip
                         key={p.id}
                         selected={p.id === chosen}
@@ -175,13 +189,14 @@ export function MapPage({
                         }}
                       >
                         {p.name}
-                        {current.visits[p.id] ? " ✓" : ""}
+                        {current.visits[p.id] && <span className="ml-1">✓ {formatDate(current.visits[p.id])}</span>}
                       </Chip>
                     ))}
-                </div>
-              </PanelBody>
-            </Panel>
-          ))}
+                  </div>
+                </PanelBody>
+              </Panel>
+            );
+          })}
         </div>
       </section>
       <p className="text-sm text-muted-foreground">{t("memory")}</p>

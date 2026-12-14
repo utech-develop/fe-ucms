@@ -18,6 +18,8 @@ Thành phần liên quan: `MapPage`, `Portrait`, `Chip`, `Panel`.
 
 Tìm điểm gần nhất từ GPS. Trong bán kính 5 km thì mở khóa và ghi ngày lần đầu; quay lại điểm đã mở chỉ cập nhật vị trí nhân vật. Ngoài vùng thì báo khoảng cách. Xử lý riêng đang định vị, từ chối quyền, lỗi định vị và trình duyệt thiếu hỗ trợ. Khách có thể check-in trước khi đăng nhập. Khi đăng nhập cùng tab, tiến trình được ghép theo mã điểm, giữ lần mở sớm nhất. Tải lại trang sẽ đặt lại dữ liệu theo ADR 0012.
 
+Mỗi miền có số điểm đã mở trên tổng số điểm và ngày mở đầu tiên cạnh địa danh đã ghé. Sau đăng nhập, khung thông tin hiển thị hạng toàn thời gian hoặc nhắc mở điểm đầu tiên.
+
 ## Tình huống nghiệm thu
 
 Thử lần đầu, lần lặp và quá bán kính. Tổng đã mở chỉ tăng một lần cho mỗi địa điểm. Từ chối quyền vẫn xem được bản đồ và danh sách. Tách nút mô phỏng khỏi luồng sử dụng thực tế.

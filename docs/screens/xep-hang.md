@@ -18,6 +18,8 @@ Thành phần liên quan: `RankingPage`, `Portrait`, `Chip`.
 
 Xếp theo số điểm đến đã mở trong kỳ. Khi bằng điểm, người mở trước đứng trên. Hoàn thành toàn bộ địa điểm một miền nhận huy hiệu Trọn miền. Người chưa đăng nhập được mời đăng nhập, người chưa có thành tích được dẫn về bản đồ.
 
+Hạng toàn thời gian trên bản đồ và trong bảng dùng chung quy tắc sắp xếp theo điểm giảm dần, rồi thời điểm đạt điểm tăng dần.
+
 ## Tình huống nghiệm thu
 
 Đổi kỳ, đối chiếu điểm giữa bục và bảng. Kiểm tra người ngoài top mười vẫn thấy hạng của mình và thành viên chưa có điểm biết cách bắt đầu.
