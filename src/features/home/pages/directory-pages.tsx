@@ -108,6 +108,14 @@ export async function DirectoryDetail({ kind, id }: { kind: Directory; id: strin
             <PageHeader title={title} description={"summary" in item ? item.summary : item.intro} />
             {"publishedAt" in item && (
               <p className="text-muted-foreground">
+                {item.destinationName && (
+                  <>
+                    <Link className="text-primary underline" href={`/destinations/${dest}`}>
+                      {item.destinationName}
+                    </Link>
+                    {" · "}
+                  </>
+                )}
                 {formatDate(item.publishedAt)} · {t("home.readingTime", { minutes: item.readingMinutes })}
               </p>
             )}

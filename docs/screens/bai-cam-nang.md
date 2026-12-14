@@ -18,6 +18,8 @@ Thành phần liên quan: `DirectoryDetail`, `Breadcrumb`, `Scene`, `UpcomingTou
 
 Lọc tour liên quan theo mã địa danh của bài. Nếu chưa có tour, hiện thông báo. Mã bài không tồn tại dẫn đến màn không tìm thấy.
 
+Đầu bài có tên điểm đến cạnh ngày đăng và thời lượng đọc. Bấm tên để mở danh sách tour tại đúng điểm đến của bài.
+
 ## Tình huống nghiệm thu
 
 Thử bài có tour và bài chưa có tour. Kiểm tra không xuất hiện tour sai địa danh và việc đọc đoạn văn dài, ảnh, mẹo trên điện thoại.

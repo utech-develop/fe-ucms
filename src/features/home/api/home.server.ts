@@ -31,7 +31,9 @@ export const homeServerApi = {
     return {
       destinations: destinations.map((d) => ({ ...d, tourCount: countTours((t) => t.destinationId === d.id) })),
       operators: operators.map((o) => ({ ...o, tourCount: countTours((t) => t.operatorId === o.id) })),
-      posts: [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+      posts: posts
+        .map((post) => ({ ...post, destinationName: destinations.find((d) => d.id === post.destinationId)?.name }))
+        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
     };
   },
   async related(field: "operatorId" | "destinationId", id: string) {
