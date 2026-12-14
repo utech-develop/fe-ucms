@@ -3,7 +3,7 @@
  * operators and guide posts. There is no backend yet; features import these
  * arrays directly. Data only, no app imports.
  */
-export type MockDeparture = { date: string; seatsLeft: number };
+export type MockDeparture = { date: string; seatsLeft: number; pricePerAdult?: number };
 
 export type MockTour = {
   id: string;
@@ -19,12 +19,23 @@ export type MockTour = {
   pricePerAdult: number;
   pricePerChild: number;
   summary: string;
+  cancellationPolicy?: "standardPolicy";
+  itinerary?: { title: string; entries: { time: string; text: string }[] }[];
+  included?: string[];
+  excluded?: string[];
   departures: MockDeparture[];
 };
 
 export type MockDestination = { id: string; name: string; area: string };
 
-export type MockOperator = { id: string; name: string; shortName: string; city: string; brandColor: string };
+export type MockOperator = {
+  id: string;
+  name: string;
+  shortName: string;
+  city: string;
+  licenceVerified: boolean;
+  brandColor: string;
+};
 
 export type MockPost = {
   id: string;
@@ -51,10 +62,38 @@ export const destinations: MockDestination[] = [
 ];
 
 export const operators: MockOperator[] = [
-  { id: "xanh", name: "Du lịch Xanh Travel", shortName: "XT", city: "Hà Nội", brandColor: "#12623F" },
-  { id: "may", name: "Lữ hành Mây Trắng", shortName: "MT", city: "Lào Cai", brandColor: "#2F6FA8" },
-  { id: "song", name: "Sóng Biển Tours", shortName: "SB", city: "TP. Hồ Chí Minh", brandColor: "#0F7A73" },
-  { id: "phuongnam", name: "Hành trình Phương Nam", shortName: "PN", city: "Đà Nẵng", brandColor: "#9A6416" },
+  {
+    id: "xanh",
+    name: "Du lịch Xanh Travel",
+    shortName: "XT",
+    city: "Hà Nội",
+    licenceVerified: true,
+    brandColor: "#12623F",
+  },
+  {
+    id: "may",
+    name: "Lữ hành Mây Trắng",
+    shortName: "MT",
+    city: "Lào Cai",
+    licenceVerified: true,
+    brandColor: "#2F6FA8",
+  },
+  {
+    id: "song",
+    name: "Sóng Biển Tours",
+    shortName: "SB",
+    city: "TP. Hồ Chí Minh",
+    licenceVerified: true,
+    brandColor: "#0F7A73",
+  },
+  {
+    id: "phuongnam",
+    name: "Hành trình Phương Nam",
+    shortName: "PN",
+    city: "Đà Nẵng",
+    licenceVerified: true,
+    brandColor: "#9A6416",
+  },
 ];
 
 export const posts: MockPost[] = [
@@ -100,6 +139,59 @@ export const posts: MockPost[] = [
 export const tours: MockTour[] = [
   {
     id: "t-halong",
+    cancellationPolicy: "standardPolicy",
+    itinerary: [
+      {
+        title: "Hà Nội – Vịnh Hạ Long",
+        entries: [
+          {
+            time: "07:30",
+            text: "Đón khách tại phố cổ",
+          },
+          {
+            time: "11:30",
+            text: "Lên du thuyền, ăn trưa",
+          },
+          {
+            time: "14:30",
+            text: "Hang Sửng Sốt, chèo kayak",
+          },
+          {
+            time: "19:00",
+            text: "Ăn tối, câu mực đêm",
+          },
+        ],
+      },
+      {
+        title: "Vịnh Lan Hạ – Hà Nội",
+        entries: [
+          {
+            time: "06:00",
+            text: "Tập thái cực quyền trên boong",
+          },
+          {
+            time: "08:00",
+            text: "Làng chài Cửa Vạn",
+          },
+          {
+            time: "11:00",
+            text: "Trả phòng, ăn trưa sớm",
+          },
+          {
+            time: "17:30",
+            text: "Về đến Hà Nội",
+          },
+        ],
+      },
+    ],
+    included: [
+      "Xe limousine 2 chiều",
+      "Cabin đôi có ban công",
+      "4 bữa ăn trên tàu",
+      "Vé tham quan, kayak",
+      "Hướng dẫn viên tiếng Việt",
+    ],
+    excluded: ["Đồ uống gọi thêm", "Chi phí cá nhân", "Phụ thu phòng đơn 1.200.000đ"],
     transport: "Xe limousine + du thuyền",
     name: "Hạ Long 2 ngày 1 đêm, ngủ du thuyền 5 sao",
     destination: "Quảng Ninh",
@@ -114,12 +206,64 @@ export const tours: MockTour[] = [
     departures: [
       { date: "2026-12-12", seatsLeft: 6 },
       { date: "2026-12-19", seatsLeft: 2 },
-      { date: "2026-12-26", seatsLeft: 14 },
+      { date: "2026-12-26", seatsLeft: 14, pricePerAdult: 3490000 },
       { date: "2027-01-09", seatsLeft: 20 },
     ],
   },
   {
     id: "t-sapa",
+    cancellationPolicy: "standardPolicy",
+    itinerary: [
+      {
+        title: "Hà Nội – Sa Pa",
+        entries: [
+          {
+            time: "21:30",
+            text: "Xe giường nằm rời Hà Nội",
+          },
+          {
+            time: "05:30",
+            text: "Đến Sa Pa, nghỉ ngơi",
+          },
+        ],
+      },
+      {
+        title: "Fansipan – bản Cát Cát",
+        entries: [
+          {
+            time: "08:00",
+            text: "Cáp treo Fansipan",
+          },
+          {
+            time: "14:00",
+            text: "Đi bộ bản Cát Cát",
+          },
+          {
+            time: "19:00",
+            text: "Chợ đêm Sa Pa",
+          },
+        ],
+      },
+      {
+        title: "Lao Chải – Tả Van – Hà Nội",
+        entries: [
+          {
+            time: "08:00",
+            text: "Trekking 9 km qua ruộng bậc thang",
+          },
+          {
+            time: "12:30",
+            text: "Ăn trưa nhà dân",
+          },
+          {
+            time: "16:00",
+            text: "Xe về Hà Nội",
+          },
+        ],
+      },
+    ],
+    included: ["Xe giường nằm 2 chiều", "2 đêm khách sạn 3 sao", "Hướng dẫn viên người Mông", "Ăn theo chương trình"],
+    excluded: ["Vé cáp treo Fansipan 750.000đ", "Chi phí cá nhân"],
     transport: "Xe giường nằm",
     name: "Sa Pa 3 ngày: bản Cát Cát, Fansipan, ruộng bậc thang",
     destination: "Lào Cai",
@@ -134,12 +278,60 @@ export const tours: MockTour[] = [
     departures: [
       { date: "2026-12-11", seatsLeft: 9 },
       { date: "2026-12-18", seatsLeft: 0 },
-      { date: "2027-01-01", seatsLeft: 4 },
+      { date: "2027-01-01", seatsLeft: 4, pricePerAdult: 3190000 },
       { date: "2027-01-15", seatsLeft: 22 },
     ],
   },
   {
     id: "t-phuquoc",
+    cancellationPolicy: "standardPolicy",
+    itinerary: [
+      {
+        title: "Đón sân bay – Nam đảo",
+        entries: [
+          {
+            time: "10:00",
+            text: "Đón sân bay Phú Quốc",
+          },
+          {
+            time: "16:00",
+            text: "Hoàng hôn Dinh Cậu",
+          },
+        ],
+      },
+      {
+        title: "Cano 4 đảo",
+        entries: [
+          {
+            time: "08:00",
+            text: "Cano ra Hòn Móng Tay, Gầm Ghì",
+          },
+          {
+            time: "11:00",
+            text: "Lặn ngắm san hô",
+          },
+          {
+            time: "15:00",
+            text: "Cáp treo Hòn Thơm",
+          },
+        ],
+      },
+      {
+        title: "Bãi Sao – tiễn",
+        entries: [
+          {
+            time: "08:00",
+            text: "Tắm biển Bãi Sao",
+          },
+          {
+            time: "12:00",
+            text: "Tiễn sân bay",
+          },
+        ],
+      },
+    ],
+    included: ["2 đêm resort 4 sao", "Cano, đồ lặn", "Vé cáp treo", "Ăn theo chương trình"],
+    excluded: ["Vé máy bay", "Chi phí cá nhân"],
     transport: "Xe du lịch + cano",
     name: "Phú Quốc 3 ngày: cáp treo Hòn Thơm, lặn ngắm san hô",
     destination: "Kiên Giang",
@@ -154,12 +346,69 @@ export const tours: MockTour[] = [
     departures: [
       { date: "2026-12-13", seatsLeft: 8 },
       { date: "2026-12-20", seatsLeft: 11 },
-      { date: "2026-12-30", seatsLeft: 1 },
-      { date: "2027-01-10", seatsLeft: 24 },
+      { date: "2026-12-30", seatsLeft: 1, pricePerAdult: 4290000 },
+      { date: "2027-01-10", seatsLeft: 24, pricePerAdult: 3690000 },
     ],
   },
   {
     id: "t-danang",
+    cancellationPolicy: "standardPolicy",
+    itinerary: [
+      {
+        title: "Đón sân bay – Sơn Trà",
+        entries: [
+          {
+            time: "10:00",
+            text: "Đón tại sân bay Đà Nẵng",
+          },
+          {
+            time: "15:00",
+            text: "Chùa Linh Ứng, bán đảo Sơn Trà",
+          },
+        ],
+      },
+      {
+        title: "Bà Nà Hills",
+        entries: [
+          {
+            time: "08:00",
+            text: "Cáp treo, Cầu Vàng",
+          },
+          {
+            time: "17:00",
+            text: "Về khách sạn",
+          },
+        ],
+      },
+      {
+        title: "Hội An",
+        entries: [
+          {
+            time: "09:00",
+            text: "Làng gốm Thanh Hà",
+          },
+          {
+            time: "16:00",
+            text: "Phố cổ, thả đèn hoa đăng",
+          },
+        ],
+      },
+      {
+        title: "Mỹ Khê – tiễn sân bay",
+        entries: [
+          {
+            time: "08:00",
+            text: "Tắm biển Mỹ Khê",
+          },
+          {
+            time: "12:00",
+            text: "Tiễn sân bay",
+          },
+        ],
+      },
+    ],
+    included: ["3 đêm khách sạn 4 sao", "Vé Bà Nà, vé phố cổ", "Ăn sáng và 5 bữa chính", "Hướng dẫn viên"],
+    excluded: ["Vé máy bay", "Đồ uống"],
     transport: "Xe du lịch 16–45 chỗ",
     name: "Đà Nẵng – Hội An – Bà Nà 4 ngày 3 đêm",
     destination: "Đà Nẵng",
@@ -174,11 +423,59 @@ export const tours: MockTour[] = [
     departures: [
       { date: "2026-12-14", seatsLeft: 12 },
       { date: "2026-12-21", seatsLeft: 5 },
-      { date: "2027-01-04", seatsLeft: 18 },
+      { date: "2027-01-04", seatsLeft: 18, pricePerAdult: 4390000 },
     ],
   },
   {
     id: "t-dalat",
+    cancellationPolicy: "standardPolicy",
+    itinerary: [
+      {
+        title: "TP. HCM – Đà Lạt",
+        entries: [
+          {
+            time: "22:00",
+            text: "Xe rời TP. HCM",
+          },
+          {
+            time: "06:00",
+            text: "Đến Đà Lạt, ăn sáng",
+          },
+        ],
+      },
+      {
+        title: "Cầu Đất – Tuyền Lâm",
+        entries: [
+          {
+            time: "08:00",
+            text: "Đồi chè Cầu Đất",
+          },
+          {
+            time: "14:00",
+            text: "Thiền viện Trúc Lâm, hồ Tuyền Lâm",
+          },
+          {
+            time: "19:00",
+            text: "Chợ đêm",
+          },
+        ],
+      },
+      {
+        title: "Thung lũng Tình Yêu – về",
+        entries: [
+          {
+            time: "08:00",
+            text: "Thung lũng Tình Yêu",
+          },
+          {
+            time: "13:00",
+            text: "Xe về TP. HCM",
+          },
+        ],
+      },
+    ],
+    included: ["Xe giường nằm 2 chiều", "2 đêm khách sạn 3 sao", "Vé tham quan", "Hướng dẫn viên"],
+    excluded: ["Bữa tối tự túc", "Chi phí cá nhân"],
     transport: "Xe giường nằm",
     name: "Đà Lạt 3 ngày: đồi chè Cầu Đất, hồ Tuyền Lâm",
     destination: "Lâm Đồng",
@@ -192,12 +489,46 @@ export const tours: MockTour[] = [
     summary: "Đồi chè Cầu Đất, thiền viện Trúc Lâm bên hồ Tuyền Lâm, chợ đêm Đà Lạt.",
     departures: [
       { date: "2026-12-17", seatsLeft: 16 },
-      { date: "2026-12-24", seatsLeft: 3 },
+      { date: "2026-12-24", seatsLeft: 3, pricePerAdult: 2790000 },
       { date: "2027-01-07", seatsLeft: 20 },
     ],
   },
   {
     id: "t-hanoi",
+    cancellationPolicy: "standardPolicy",
+    itinerary: [
+      {
+        title: "Một ngày ở Hà Nội",
+        entries: [
+          {
+            time: "07:30",
+            text: "Đón khách tại phố cổ",
+          },
+          {
+            time: "08:15",
+            text: "Lăng Chủ tịch Hồ Chí Minh",
+          },
+          {
+            time: "09:40",
+            text: "Văn Miếu – Quốc Tử Giám",
+          },
+          {
+            time: "11:30",
+            text: "Ăn trưa phố cổ",
+          },
+          {
+            time: "14:00",
+            text: "Hoàng thành Thăng Long",
+          },
+          {
+            time: "17:30",
+            text: "Trả khách",
+          },
+        ],
+      },
+    ],
+    included: ["Xe du lịch", "Vé tham quan", "Bữa trưa", "Hướng dẫn viên"],
+    excluded: ["Đồ uống", "Chi phí cá nhân"],
     transport: "Xe du lịch",
     name: "City tour Hà Nội 1 ngày: Lăng Bác, Văn Miếu, phố cổ",
     destination: "Hà Nội",

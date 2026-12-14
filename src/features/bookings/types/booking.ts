@@ -1,3 +1,4 @@
+import { MAX_GUESTS, MIN_DAYS_BEFORE_DEPARTURE } from "@/shared/utils/tour-pricing";
 import { z } from "zod";
 
 import { todayIso } from "@/shared/utils/format";
@@ -25,7 +26,13 @@ export type Booking = {
   updatedAt: string;
 };
 
-export type TourOption = { id: string; name: string; pricePerAdult: number };
+export type TourOption = {
+  id: string;
+  name: string;
+  pricePerAdult: number;
+  pricePerChild: number;
+  departures: { date: string; pricePerAdult?: number }[];
+};
 
 /** Filters kept in the URL. Empty string = not filtered. */
 export type BookingFilters = {
@@ -40,11 +47,6 @@ export const BOOKING_SORTABLE_FIELDS = ["createdAt", "departureDate", "totalPric
 export function isEditable(booking: Pick<Booking, "status">) {
   return booking.status === "pending";
 }
-
-/** Departure must be at least this many days after today. */
-export const MIN_DAYS_BEFORE_DEPARTURE = 3;
-/** Adults plus children in one request. */
-export const MAX_GUESTS = 20;
 
 export function createBookingSchema(t: ValidationT) {
   return z

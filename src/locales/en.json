@@ -257,7 +257,7 @@
       "contactEmail": "Email",
       "note": "Note for the tour operator",
       "notePlaceholder": "For example: low-floor room, vegetarian meals…",
-      "estimatedTotal": "Estimate for adults",
+      "estimatedTotal": "Estimated total",
       "submitCreate": "Send request",
       "submitUpdate": "Save changes"
     },
@@ -322,5 +322,31 @@
     "step_done": "done",
     "step_current": "current step",
     "step_todo": "not yet"
+  },
+  "tourDetail": {
+    "origin": "Departure city",
+    "transport": "Transport",
+    "category": "Tour type",
+    "itinerary": "Itinerary",
+    "day": "Day {day} · {title}",
+    "pending": "The operator is updating these details.",
+    "included": "Included",
+    "excluded": "Not included",
+    "policy": "Cancellations and date changes",
+    "standardPolicy": "Cancel more than 7 days before departure for a full deposit refund, or 3–7 days before for a 50% refund. Deposits are non-refundable within 3 days. One free date change is available if seats remain.",
+    "departures": "Departures",
+    "date": "Departure date",
+    "seats": "Seats left",
+    "adultRate": "Adult fare",
+    "select": "Select date",
+    "selected": "Selected",
+    "closed": "Closed",
+    "adultAge": "Ages 12 and up",
+    "childAge": "Ages 5–11 · {price}",
+    "over": "Only {seats} seats remain. Reduce your group size or choose another date.",
+    "request": "Request a reservation",
+    "followup": "No payment is due now. The operator will call within two working hours to confirm.",
+    "empty": "No departures are currently open for booking.",
+    "shortcut": "View dates and book"
   }
 }

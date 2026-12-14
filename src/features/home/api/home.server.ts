@@ -45,7 +45,6 @@ export const homeServerApi = {
       // Only operators whose travel licence was verified are listed.
       operators: operators.slice(0, 4).map((operator) => ({
         ...operator,
-        licenceVerified: true,
         tourCount: countTours((tour) => tour.operatorId === operator.id),
       })),
     };

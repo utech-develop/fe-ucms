@@ -16,6 +16,7 @@ export function UpcomingTourCard({ tour, index }: { tour: HomeTour; index: numbe
 
   return (
     <MediaCard
+      href={`/tours/${tour.id}`}
       labelledBy={headingId}
       tag={tour.category}
       media={<Scene destinationId={tour.destinationId} variant={index % 3} uid={headingId} />}

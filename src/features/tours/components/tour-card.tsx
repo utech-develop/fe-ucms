@@ -15,7 +15,7 @@ export function TourCard({ tour }: { tour: Tour }) {
   const { departure, operator } = tour;
   return (
     <MediaCard
-      href="/account/bookings/new"
+      href={`/tours/${tour.id}`}
       labelledBy={headingId}
       media={<Scene uid={headingId} destinationId={tour.destinationId} />}
       tag={tour.category}

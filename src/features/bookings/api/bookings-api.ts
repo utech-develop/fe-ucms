@@ -1,3 +1,4 @@
+import { departureRates } from "@/shared/utils/tour-pricing";
 import { createMockBookings } from "@/mock-data/bookings";
 import { tours } from "@/mock-data/catalog";
 import { ApiError } from "@/shared/api/api-error";
@@ -49,6 +50,7 @@ function tourFor(tourId: string) {
 
 function details(input: BookingInput) {
   const tour = tourFor(input.tourId);
+  const rates = departureRates(tour, input.departureDate);
   return {
     tourId: tour.id,
     tourName: tour.name,
@@ -59,7 +61,7 @@ function details(input: BookingInput) {
     contactPhone: input.contactPhone,
     contactEmail: input.contactEmail,
     note: input.note || null,
-    totalPrice: input.adults * tour.pricePerAdult + input.children * tour.pricePerChild,
+    totalPrice: input.adults * rates.adult + input.children * rates.child,
   };
 }
 
@@ -122,6 +124,14 @@ export const bookingsApi = {
   },
 
   tourOptions(): Promise<TourOption[]> {
-    return settle(tours.map(({ id, name, pricePerAdult }) => ({ id, name, pricePerAdult })));
+    return settle(
+      tours.map(({ id, name, pricePerAdult, pricePerChild, departures }) => ({
+        id,
+        name,
+        pricePerAdult,
+        pricePerChild,
+        departures,
+      })),
+    );
   },
 };

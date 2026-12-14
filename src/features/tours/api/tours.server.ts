@@ -37,6 +37,18 @@ function toTour(tour: MockTour, month: string): Tour {
  * HTML. Filters, sorts and pages the mock catalogue (`src/mock-data`).
  */
 export const toursServerApi = {
+  async ids() {
+    return mockTours.map((tour) => tour.id);
+  },
+  async detail(id: string) {
+    const tour = mockTours.find((item) => item.id === id);
+    if (!tour) return null;
+    return {
+      ...tour,
+      destination: destinations.find((d) => d.id === tour.destinationId)?.name ?? tour.destination,
+      operator: operators.find((o) => o.id === tour.operatorId),
+    };
+  },
   async filterOptions() {
     const months = mockTours.flatMap((tour) =>
       tour.departures.filter((d) => d.seatsLeft > 0).map((d) => d.date.slice(0, 7)),

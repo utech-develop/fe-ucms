@@ -6,7 +6,7 @@ Thu liên hệ để đúng công ty xác nhận chuyến khách vừa chọn.
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#dat-cho).
 
-Route gần nhất `/{locale}/account/bookings/new` dùng `BookingForm` trong tài khoản. Luồng công khai và cách tính giá theo lịch trong prototype là mục tiêu khác với form hiện hữu.
+Route gần nhất `/{locale}/account/bookings/new` dùng `BookingForm` trong tài khoản. Từ chi tiết tour, form nhận mã tour, ngày khởi hành và số khách qua URL, kể cả sau đăng nhập. Đơn giá được tính lại từ catalog theo ngày đã chọn; tạm tính gồm cả người lớn và trẻ em.
 
 ## Bố cục và component
 

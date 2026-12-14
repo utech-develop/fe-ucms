@@ -257,7 +257,7 @@
       "contactEmail": "Email",
       "note": "Ghi chú cho công ty lữ hành",
       "notePlaceholder": "Ví dụ: cần phòng tầng thấp, ăn chay…",
-      "estimatedTotal": "Tạm tính cho người lớn",
+      "estimatedTotal": "Tạm tính",
       "submitCreate": "Gửi yêu cầu",
       "submitUpdate": "Lưu thay đổi"
     },
@@ -322,5 +322,31 @@
     "step_done": "đã xong",
     "step_current": "bước hiện tại",
     "step_todo": "chưa tới"
+  },
+  "tourDetail": {
+    "origin": "Nơi khởi hành",
+    "transport": "Phương tiện",
+    "category": "Loại tour",
+    "itinerary": "Lịch trình",
+    "day": "Ngày {day} · {title}",
+    "pending": "Đơn vị lữ hành đang cập nhật thông tin.",
+    "included": "Giá bao gồm",
+    "excluded": "Không bao gồm",
+    "policy": "Hủy và đổi ngày",
+    "standardPolicy": "Hủy trước ngày đi hơn 7 ngày được hoàn 100% tiền giữ chỗ, từ 3 đến 7 ngày hoàn 50%, dưới 3 ngày không hoàn. Đổi ngày miễn phí một lần nếu còn chỗ.",
+    "departures": "Lịch khởi hành",
+    "date": "Ngày khởi hành",
+    "seats": "Chỗ còn",
+    "adultRate": "Giá người lớn",
+    "select": "Chọn ngày",
+    "selected": "Đang chọn",
+    "closed": "Đã đóng",
+    "adultAge": "Từ 12 tuổi",
+    "childAge": "5–11 tuổi · {price}",
+    "over": "Chỉ còn {seats} chỗ. Hãy giảm số khách hoặc chọn ngày khác.",
+    "request": "Gửi yêu cầu giữ chỗ",
+    "followup": "Chưa cần thanh toán. Đơn vị lữ hành sẽ gọi xác nhận trong 2 giờ làm việc.",
+    "empty": "Chưa có ngày khởi hành mở đặt chỗ.",
+    "shortcut": "Xem lịch và giữ chỗ"
   }
 }

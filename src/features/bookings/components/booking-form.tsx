@@ -13,16 +13,11 @@ import { Button } from "@/shared/ui/button";
 import { FieldGroup, FieldLegend, FieldSet } from "@/shared/ui/field";
 import { applyFieldErrors } from "@/shared/ui/form/apply-field-errors";
 import { NumberField, SelectField, TextareaField, TextField } from "@/shared/ui/form/form-fields";
+import { departureRates, MIN_DAYS_BEFORE_DEPARTURE } from "@/shared/utils/tour-pricing";
 import { formatCurrency, todayIso } from "@/shared/utils/format";
 
 import { useTourOptionsQuery } from "../api/queries";
-import {
-  BOOKING_FORM_FIELDS,
-  createBookingSchema,
-  MIN_DAYS_BEFORE_DEPARTURE,
-  type Booking,
-  type BookingFormValues,
-} from "../types/booking";
+import { BOOKING_FORM_FIELDS, createBookingSchema, type Booking, type BookingFormValues } from "../types/booking";
 
 const EMPTY: BookingFormValues = {
   tourId: "",
@@ -49,7 +44,7 @@ export function toFormValues(booking: Booking): BookingFormValues {
 }
 
 type Props = {
-  initialValues?: BookingFormValues;
+  initialValues?: Partial<BookingFormValues>;
   submitLabel: string;
   /** Saves the values and returns the saved booking. Errors are shown by the form. */
   onSubmit: (values: BookingFormValues) => Promise<Booking>;
@@ -70,12 +65,19 @@ export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSa
   const tours = useTourOptionsQuery();
 
   const schema = useMemo(() => createBookingSchema(tv), [tv]);
-  const form = useForm<BookingFormValues>({ resolver: zodResolver(schema), defaultValues: initialValues });
+  const form = useForm<BookingFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { ...EMPTY, ...initialValues },
+  });
   const { isDirty, isSubmitting } = form.formState;
   useUnsavedChanges(isDirty, tf("unsavedConfirm"));
 
-  const [tourId, adults] = useWatch({ control: form.control, name: ["tourId", "adults"] });
-  const pricePerAdult = tours.data?.find((tour) => tour.id === tourId)?.pricePerAdult;
+  const [tourId, adults, children, date] = useWatch({
+    control: form.control,
+    name: ["tourId", "adults", "children", "departureDate"],
+  });
+  const tour = tours.data?.find((tour) => tour.id === tourId);
+  const rates = tour && departureRates(tour, date);
   const tourOptions = (tours.data ?? []).map((tour) => ({ value: tour.id, label: tour.name }));
 
   async function submit(values: BookingFormValues) {
@@ -117,10 +119,12 @@ export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSa
               <NumberField control={form.control} name="adults" label={t("adults")} min={1} max={20} required />
               <NumberField control={form.control} name="children" label={t("children")} min={0} max={20} />
             </div>
-            {pricePerAdult && Number.isFinite(adults) ? (
+            {rates && Number.isFinite(adults) && Number.isFinite(children) ? (
               <p className="text-sm text-muted-foreground sm:col-span-2" aria-live="polite">
                 {t("estimatedTotal")}:{" "}
-                <strong className="text-foreground">{formatCurrency(pricePerAdult * adults, locale)}</strong>
+                <strong className="text-foreground">
+                  {formatCurrency(rates.adult * adults + rates.child * children, locale)}
+                </strong>
               </p>
             ) : null}
           </FieldGroup>
