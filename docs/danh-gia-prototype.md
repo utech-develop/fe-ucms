@@ -59,3 +59,32 @@ Bản triển khai bao phủ 18 màn trong [mục lục đặc tả](screens/REA
 1. Cho một khách mới tự chọn tour cho hai người lớn và một trẻ em trên điện thoại. Ghi nhận họ có tìm thấy ngày còn chỗ, hiểu tạm tính và nhận ra bước chờ xác nhận sau khi gửi hay không.
 2. Thử một tour có ảnh thật của phương tiện, phòng và điểm tham quan. Đối chiếu khả năng nhận diện dịch vụ so với minh họa hiện tại. Chốt tên thương hiệu hiển thị và biên tập bản tiếng Anh của nội dung catalog trước khi công bố.
 3. Thử bản đồ ngoài thực địa với điện thoại có độ chính xác GPS thấp. Quan sát khả năng tìm điểm bằng danh sách vùng, đọc phản hồi khoảng cách và cấp lại quyền vị trí. Các phép thử tự động hiện dùng tọa độ mô phỏng trong trình duyệt.
+
+## Rà soát ngày 14/12/2026
+
+Đối chiếu 18 màn với artifact và [đặc tả từng màn](screens/README.md). Dùng Edge với viewport desktop 1440 × 900 và mobile 390 × 844, dữ liệu mẫu và tọa độ GPS giả lập. Các thao tác dưới đây chạy trên cả hai kích thước.
+
+| Màn                | Điều đã kiểm tra trên trình duyệt                                                                                                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trang chủ          | Ô tìm có Ninh Bình ngoài nhóm sáu điểm nổi bật. Mở thẻ tour sắp đi vào chi tiết.                                                                                                                |
+| Tất cả tour        | Lọc Sa Pa tháng 1/2027. Dưới 3 triệu chọn lịch 15/01, từ 3 đến 4 triệu chọn lịch 01/01 có phụ thu.                                                                                              |
+| Điểm đến           | Bấm Sa Pa trong danh mục và kiểm tra đích điều hướng.                                                                                                                                           |
+| Tour theo điểm đến | Trang Sa Pa hiển thị thẻ tour Sa Pa.                                                                                                                                                            |
+| Chi tiết tour      | Từ kết quả Hạ Long tháng 1, hộp đặt chọn 09/01/2027 và chuyển ngày này sang yêu cầu.                                                                                                            |
+| Gửi yêu cầu        | Gửi khi thiếu liên hệ và đồng ý, sau đó điền hợp lệ. Đăng nhập giữa luồng vẫn giữ lịch và số khách.                                                                                             |
+| Đã gửi             | Gửi với tư cách khách vãng lai và tài khoản, lấy mã từ phiếu mới.                                                                                                                               |
+| Tra cứu            | Dùng mã và điện thoại để xem phiếu. Hủy từ tài khoản rồi tra lại cùng mã thấy trạng thái đã hủy.                                                                                                |
+| Chuyến đi của tôi  | Mở phiếu từ thẻ. Gửi yêu cầu bằng tài khoản, tìm lại trong danh sách, chuyển sang bảng và xác nhận hủy. Thử sửa liên hệ của phiếu cũ, tạo đoàn vượt số chỗ rồi giảm số khách và gửi thành công. |
+| Cẩm nang           | Mở bài mùa lúa Sa Pa từ danh sách.                                                                                                                                                              |
+| Bài cẩm nang       | Kiểm tra tiêu đề, nội dung, dòng địa danh và các thẻ tour liên quan.                                                                                                                            |
+| Đơn vị lữ hành     | Mở Xanh Travel từ danh mục.                                                                                                                                                                     |
+| Hồ sơ đơn vị       | Kiểm tra đúng nhà tổ chức, liên kết gọi điện và danh sách tour.                                                                                                                                 |
+| Bản đồ             | Giả lập GPS ở Hồ Gươm, check-in hai lần và kiểm tra tiến độ vẫn là một địa điểm. Với tọa độ ngoài vùng, giao diện báo khoảng cách.                                                              |
+| Nhân vật           | Đổi tên, chọn kiểu nhân vật, lưu và kiểm tra tên mới trên bản đồ.                                                                                                                               |
+| Xếp hạng           | Mở bảng từ bản đồ, chuyển sang bộ lọc bảy ngày. Sau check-in bằng tài khoản, hạng trên bản đồ khớp bảng toàn thời gian.                                                                         |
+| Đăng nhập          | Từ route tài khoản, đăng nhập demo và kiểm tra đích quay lại. Trong màn xem thử, thử OTP sai, đúng rồi bỏ qua hồ sơ.                                                                            |
+| Không tìm thấy     | Mở mã tour không tồn tại và dùng liên kết quay lại danh sách.                                                                                                                                   |
+
+**Bố cục.** Không thấy tràn ngang toàn trang trong các trạng thái đã thử. Trên desktop, khách nhìn được lịch trình và hộp đặt cạnh nhau. Trên mobile, liên kết tới hộp đặt giúp bỏ qua lịch trình dài; ở bước tiếp theo, phiếu tóm tắt nằm trước ô liên hệ để khách kiểm lại lịch và giá. Trên bản đồ, số điểm đã mở theo từng miền và ngày mở ở từng địa danh giúp đọc tiến độ ngay cả khi các điểm trên bản đồ nhỏ.
+
+**Giới hạn kiểm tra.** Mobile dùng viewport mô phỏng trong Edge. GPS, dữ liệu chuyến, mốc gửi vé và OTP dùng kịch bản mẫu. Độ chính xác định vị ngoài thực địa, SMS thực tế và trải nghiệm Safari trên iPhone cần thử trên thiết bị và dịch vụ tương ứng.
