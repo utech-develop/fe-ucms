@@ -58,4 +58,8 @@ Lý do đầy đủ nằm trong `docs/decisions/` (ADR). Muốn đổi một quy
 
 ## Quy trình
 
+- Trước khi viết hoặc sửa code liên quan đến một màn hình, tra [mục lục màn hình](docs/screens/README.md) và đọc file Markdown của màn đó. Quy tắc này áp dụng cho route, component, dữ liệu, validation, trạng thái và điều hướng ảnh hưởng đến màn.
+- Khi sửa component dùng chung, đối chiếu bảng tra component trong mục lục với các nơi sử dụng trong code. Phải đọc tài liệu của **tất cả màn bị ảnh hưởng**, kể cả khi thay đổi bắt đầu từ `src/shared`.
+- Khi đổi giao diện, component, luồng thao tác hoặc quy tắc nghiệp vụ, cập nhật các file màn hình liên quan **trong cùng thay đổi**. Ghi lại hành vi mới và tình huống nghiệm thu. Nếu thay đổi lan sang màn kế tiếp, cập nhật cả tài liệu của màn đó.
+- Mỗi màn hình có một file riêng ở `docs/screens/`. Khi thêm màn hoặc làm việc trên màn chưa có tài liệu, bổ sung file và liên kết vào mục lục; cập nhật bảng tra khi thêm, đổi tên hoặc thay đổi phạm vi sử dụng component.
 - Thêm feature: skill `add-feature` (`.claude/skills/add-feature/SKILL.md`); công cụ khác làm theo `docs/adding-a-feature.md`.

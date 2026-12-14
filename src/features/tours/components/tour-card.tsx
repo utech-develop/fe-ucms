@@ -1,47 +1,53 @@
-import { ClockIcon, MapPinIcon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-
-import { Link } from "@/shared/i18n/navigation";
-import { Button } from "@/shared/ui/button";
-import { formatCurrency } from "@/shared/utils/format";
-
+import { useTranslations } from "next-intl";
+import { MediaCard, MediaCardFooter } from "@/shared/ui/media-card";
+import { MetaList } from "@/shared/ui/meta-list";
+import { Monogram } from "@/shared/ui/monogram";
+import { Price } from "@/shared/ui/price";
+import { Scene } from "@/shared/ui/scene";
+import { SeatAvailability } from "@/shared/ui/seat-availability";
+import { formatDate } from "@/shared/utils/format";
 import type { Tour } from "../types/tour";
 
 export function TourCard({ tour }: { tour: Tour }) {
   const t = useTranslations("tours");
-  const locale = useLocale();
+  const h = useTranslations("home");
   const headingId = `tour-${tour.id}`;
-
+  const { departure, operator } = tour;
   return (
-    <article
-      aria-labelledby={headingId}
-      className="flex h-full flex-col gap-3 rounded-xl border bg-card p-5 text-card-foreground shadow-xs"
+    <MediaCard
+      href="/account/bookings/new"
+      labelledBy={headingId}
+      media={<Scene uid={headingId} destinationId={tour.destinationId} />}
+      tag={tour.category}
     >
-      <h2 id={headingId} className="font-heading text-lg leading-snug font-semibold">
+      <p className="text-sm text-muted-foreground">{tour.destination}</p>
+      <h2 id={headingId} className="text-xl leading-tight font-bold">
         {tour.name}
       </h2>
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <li className="flex items-center gap-1.5">
-          <MapPinIcon className="size-4" aria-hidden="true" />
-          {tour.destination}
-        </li>
-        <li className="flex items-center gap-1.5">
-          <ClockIcon className="size-4" aria-hidden="true" />
-          {t("duration", { days: tour.durationDays, nights: tour.durationDays - 1 })}
-        </li>
-      </ul>
-      <p className="flex-1 text-sm text-muted-foreground">{tour.summary}</p>
-      <div className="flex flex-wrap items-end justify-between gap-3 border-t pt-3">
-        <p>
-          <span className="text-lg font-bold text-primary">
-            {t("pricePerAdult", { price: formatCurrency(tour.pricePerAdult, locale) })}
-          </span>{" "}
-          <span className="text-sm text-muted-foreground">{t("perAdult")}</span>
-        </p>
-        <Button asChild size="sm">
-          <Link href="/account/bookings/new">{t("book")}</Link>
-        </Button>
-      </div>
-    </article>
+      <MetaList>
+        {t("duration", { days: tour.durationDays, nights: tour.durationDays - 1 })}
+        {t("origin", { place: tour.departureFrom })}
+        {tour.transport}
+      </MetaList>
+      {operator && (
+        <div className="mb-2 flex items-center gap-2 text-sm">
+          <Monogram size="xs" text={operator.shortName} color={operator.brandColor} />
+          {operator.name}
+        </div>
+      )}
+      <MediaCardFooter className="items-center gap-3">
+        <div className="text-sm">
+          {departure ? (
+            <>
+              <p>{t("departure", { date: formatDate(departure.date) })}</p>
+              <SeatAvailability seatsLeft={departure.seatsLeft} />
+            </>
+          ) : (
+            h("noSchedule")
+          )}
+        </div>
+        <Price amount={tour.pricePerAdult} from className="shrink-0 text-right" />
+      </MediaCardFooter>
+    </MediaCard>
   );
 }

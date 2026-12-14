@@ -13,6 +13,7 @@ export type MockTour = {
   destinationId: string;
   category: string;
   departureFrom: string;
+  transport?: string;
   operatorId: string;
   durationDays: number;
   pricePerAdult: number;
@@ -99,6 +100,7 @@ export const posts: MockPost[] = [
 export const tours: MockTour[] = [
   {
     id: "t-halong",
+    transport: "Xe limousine + du thuyền",
     name: "Hạ Long 2 ngày 1 đêm, ngủ du thuyền 5 sao",
     destination: "Quảng Ninh",
     destinationId: "halong",
@@ -118,6 +120,7 @@ export const tours: MockTour[] = [
   },
   {
     id: "t-sapa",
+    transport: "Xe giường nằm",
     name: "Sa Pa 3 ngày: bản Cát Cát, Fansipan, ruộng bậc thang",
     destination: "Lào Cai",
     destinationId: "sapa",
@@ -137,6 +140,7 @@ export const tours: MockTour[] = [
   },
   {
     id: "t-phuquoc",
+    transport: "Xe du lịch + cano",
     name: "Phú Quốc 3 ngày: cáp treo Hòn Thơm, lặn ngắm san hô",
     destination: "Kiên Giang",
     destinationId: "phuquoc",
@@ -156,6 +160,7 @@ export const tours: MockTour[] = [
   },
   {
     id: "t-danang",
+    transport: "Xe du lịch 16–45 chỗ",
     name: "Đà Nẵng – Hội An – Bà Nà 4 ngày 3 đêm",
     destination: "Đà Nẵng",
     destinationId: "hoian",
@@ -174,6 +179,7 @@ export const tours: MockTour[] = [
   },
   {
     id: "t-dalat",
+    transport: "Xe giường nằm",
     name: "Đà Lạt 3 ngày: đồi chè Cầu Đất, hồ Tuyền Lâm",
     destination: "Lâm Đồng",
     destinationId: "dalat",
@@ -192,6 +198,7 @@ export const tours: MockTour[] = [
   },
   {
     id: "t-hanoi",
+    transport: "Xe du lịch",
     name: "City tour Hà Nội 1 ngày: Lăng Bác, Văn Miếu, phố cổ",
     destination: "Hà Nội",
     destinationId: "hanoi",

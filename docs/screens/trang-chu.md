@@ -1,0 +1,25 @@
+# Trang chủ
+
+Giúp khách có kế hoạch tìm ngay một chuyến và khách chưa quyết định khám phá theo địa danh.
+
+## Phạm vi
+
+[Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#trang-chu).
+
+Route `/{locale}`, feature `home`, trang `HomePage`. Danh sách tour sắp đi, cẩm nang và doanh nghiệp đã có component riêng.
+
+## Bố cục và component
+
+Hero phong cảnh và thanh tìm kiếm ở đầu. Tiếp theo là ô điểm đến, tour sắp đi, ba bước giữ chỗ, bản đồ khám phá, bài cẩm nang và đơn vị lữ hành.
+
+Thành phần liên quan: `HeroSearchForm`, `SearchableSelect`, `NativeSelect`, `OverlayTile`, `UpcomingTourCard`, `PostCard`, `OperatorCard`, `Section`, `Scene`.
+
+## Hành vi và nghiệp vụ
+
+Điểm đến, tháng và thời lượng đều cho phép để mở. Khi tìm, mang điều kiện sang danh sách. Ô địa danh đưa đến tour của đúng nơi. Thẻ tour cho biết giá từ, lịch gần nhất và số chỗ; có nhãn khi chưa có lịch.
+
+## Tình huống nghiệm thu
+
+Chọn một địa danh và tháng rồi tìm; danh sách phải phản ánh cả hai. Kiểm tra thanh tìm kiếm xếp dọc trên điện thoại và CTA vẫn đọc được trên nền minh họa.
+
+[Mục lục màn hình](README.md)

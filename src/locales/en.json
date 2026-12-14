@@ -275,13 +275,15 @@
     }
   },
   "tours": {
-    "title": "Tours",
+    "filters": "Tour filters",
+    "keywordHint": "Tour or destination",
+    "title": "All tours",
     "description": "Domestic tours departing every week, all-inclusive price per adult.",
     "searchLabel": "Search tours",
     "searchPlaceholder": "Tour name or destination, e.g. Da Lat",
     "sortLabel": "Sort by",
     "sort": {
-      "default": "Featured",
+      "default": "Earliest departure",
       "priceAsc": "Price: low to high",
       "priceDesc": "Price: high to low",
       "durationAsc": "Shortest first",
@@ -289,7 +291,7 @@
     },
     "submit": "Search",
     "reset": "Clear filters",
-    "results": "{total, plural, =0 {No tours} one {# tour} other {# tours}}",
+    "results": "{total, plural, one {# matching tour} other {# matching tours}}",
     "duration": "{days, plural, one {# day} other {# days}}{nights, plural, =0 {} one {, # night} other {, # nights}}",
     "pricePerAdult": "From {price}",
     "perAdult": "/ adult",
@@ -299,7 +301,16 @@
     "pagination": "Pagination",
     "previous": "Previous page",
     "next": "Next page",
-    "pageOf": "Page {page} of {totalPages}"
+    "pageOf": "Page {page} of {totalPages}",
+    "destinationLabel": "Destination",
+    "all": "All",
+    "priceLabel": "Price per person",
+    "low": "Under ₫3 million",
+    "mid": "₫3–4 million",
+    "high": "Over ₫4 million",
+    "departure": "Departs {date}",
+    "origin": "From {place}",
+    "note": "Tours, prices, operators and articles on this site are sample data."
   },
   "ui": {
     "breadcrumb": "Breadcrumb",

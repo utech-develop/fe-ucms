@@ -1,6 +1,6 @@
 import "server-only";
 
-import { tours as mockTours, type MockTour } from "@/mock-data/catalog";
+import { destinations, operators, tours as mockTours, type MockTour } from "@/mock-data/catalog";
 import { paginate } from "@/shared/api/paginate";
 import type { ListParams, Page } from "@/shared/api/types";
 
@@ -20,8 +20,16 @@ const SORT_VALUES: Record<string, (tour: MockTour) => number> = {
   durationDays: (tour) => tour.durationDays,
 };
 
-function toTour({ id, name, destination, durationDays, pricePerAdult, summary }: MockTour): Tour {
-  return { id, name, destination, durationDays, pricePerAdult, summary };
+function toTour(tour: MockTour, month: string): Tour {
+  const departure = tour.departures
+    .filter((d) => d.seatsLeft > 0 && d.date.startsWith(month))
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+  return {
+    ...tour,
+    destination: destinations.find((d) => d.id === tour.destinationId)?.name ?? tour.destination,
+    operator: operators.find((o) => o.id === tour.operatorId),
+    departure,
+  };
 }
 
 /**
@@ -29,6 +37,12 @@ function toTour({ id, name, destination, durationDays, pricePerAdult, summary }:
  * HTML. Filters, sorts and pages the mock catalogue (`src/mock-data`).
  */
 export const toursServerApi = {
+  async filterOptions() {
+    const months = mockTours.flatMap((tour) =>
+      tour.departures.filter((d) => d.seatsLeft > 0).map((d) => d.date.slice(0, 7)),
+    );
+    return { destinations, months: [...new Set(months)].sort() };
+  },
   async list(params: ListParams<TourFilters>): Promise<Page<Tour>> {
     const filters = tourFilterQuery(params.filters ?? TOUR_FILTER_DEFAULTS);
     const keyword = normalize(filters.keyword.trim());
@@ -55,6 +69,12 @@ export const toursServerApi = {
       rows = [...rows].sort((a, b) => (sortValue(a) - sortValue(b)) * factor);
     }
 
-    return paginate(rows.map(toTour), params.page, params.size);
+    if (filters.price === "low") rows = rows.filter((tour) => tour.pricePerAdult < 3_000_000);
+    if (filters.price === "mid")
+      rows = rows.filter((tour) => tour.pricePerAdult >= 3_000_000 && tour.pricePerAdult <= 4_000_000);
+    if (filters.price === "high") rows = rows.filter((tour) => tour.pricePerAdult > 4_000_000);
+    const items = rows.map((tour) => toTour(tour, filters.month));
+    if (!sortValue) items.sort((a, b) => (a.departure?.date ?? "9999").localeCompare(b.departure?.date ?? "9999"));
+    return paginate(items, params.page, params.size);
   },
 };

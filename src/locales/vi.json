@@ -275,13 +275,15 @@
     }
   },
   "tours": {
-    "title": "Tour du lịch",
+    "filters": "Bộ lọc tour",
+    "keywordHint": "Tên tour, điểm đến",
+    "title": "Tất cả tour",
     "description": "Tour trong nước khởi hành hằng tuần, giá trọn gói cho mỗi người lớn.",
     "searchLabel": "Tìm tour",
     "searchPlaceholder": "Tên tour hoặc điểm đến, ví dụ: Đà Lạt",
     "sortLabel": "Sắp xếp",
     "sort": {
-      "default": "Nổi bật",
+      "default": "Khởi hành sớm nhất",
       "priceAsc": "Giá thấp đến cao",
       "priceDesc": "Giá cao đến thấp",
       "durationAsc": "Ngắn ngày trước",
@@ -289,7 +291,7 @@
     },
     "submit": "Tìm",
     "reset": "Xoá bộ lọc",
-    "results": "{total, plural, =0 {Không có tour nào} other {# tour}}",
+    "results": "{total} tour phù hợp",
     "duration": "{days} ngày{nights, plural, =0 {} other { # đêm}}",
     "pricePerAdult": "Từ {price}",
     "perAdult": "/ người lớn",
@@ -299,7 +301,16 @@
     "pagination": "Phân trang",
     "previous": "Trang trước",
     "next": "Trang sau",
-    "pageOf": "Trang {page}/{totalPages}"
+    "pageOf": "Trang {page}/{totalPages}",
+    "destinationLabel": "Điểm đến",
+    "all": "Tất cả",
+    "priceLabel": "Giá mỗi người",
+    "low": "Dưới 3 triệu",
+    "mid": "3–4 triệu",
+    "high": "Trên 4 triệu",
+    "departure": "Khởi hành {date}",
+    "origin": "Từ {place}",
+    "note": "Tour, giá, công ty và bài viết trên trang là dữ liệu mẫu cho mockup."
   },
   "ui": {
     "breadcrumb": "Đường dẫn",

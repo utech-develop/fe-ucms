@@ -6,16 +6,21 @@ export type Tour = {
   destination: string;
   durationDays: number;
   pricePerAdult: number;
-  summary: string;
+  destinationId: string;
+  category: string;
+  departureFrom: string;
+  transport?: string;
+  operator?: { name: string; shortName: string; brandColor: string };
+  departure?: { date: string; seatsLeft: number };
 };
 
 /**
  * Filters kept in the URL. Empty string = not filtered. `destination`,
  * `month` and `duration` come from the home page search.
  */
-export type TourFilters = { keyword: string; destination: string; month: string; duration: string };
+export type TourFilters = { keyword: string; destination: string; month: string; duration: string; price: string };
 
-export const TOUR_FILTER_DEFAULTS: TourFilters = { keyword: "", destination: "", month: "", duration: "" };
+export const TOUR_FILTER_DEFAULTS: TourFilters = { keyword: "", destination: "", month: "", duration: "", price: "" };
 
 /** Trip length choices (`?duration=2-3`) → day range sent to the backend. */
 export const TOUR_DURATIONS = {
@@ -71,6 +76,7 @@ export function parseTourListParams(searchParams: SearchParams): ListParams<Tour
     sort,
     sortOption: sort ? sortOption : "",
     filters: {
+      price: ["low", "mid", "high"].includes(first(searchParams.price)) ? first(searchParams.price) : "",
       keyword: first(searchParams.keyword).slice(0, 100),
       destination: /^[a-z0-9-]{1,40}$/.test(first(searchParams.destination)) ? first(searchParams.destination) : "",
       month: /^\d{4}-(0[1-9]|1[0-2])$/.test(first(searchParams.month)) ? first(searchParams.month) : "",
@@ -87,7 +93,7 @@ export function tourFilterQuery({ duration, ...filters }: TourFilters) {
 /** Query string for a link to another page of the same list. */
 export function tourListQuery(params: TourFilters & { sortOption: string; page: number }): Record<string, string> {
   const query: Record<string, string> = {};
-  for (const key of ["keyword", "destination", "month", "duration"] as const) {
+  for (const key of ["keyword", "destination", "month", "duration", "price"] as const) {
     if (params[key]) query[key] = params[key];
   }
   if (params.sortOption) query.sort = params.sortOption;

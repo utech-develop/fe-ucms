@@ -1,66 +1,151 @@
-import { SearchIcon } from "lucide-react";
+"use client";
+
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/shared/i18n/navigation";
 import { Button } from "@/shared/ui/button";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { useId } from "react";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/shared/ui/native-select";
+import { Panel } from "@/shared/ui/panel";
 
 import { TOUR_SORT_LABELS, TOUR_SORT_OPTIONS, type TourFilters } from "../types/tour";
 
-/**
- * Plain GET form: works before (and without) JavaScript, and the result URL
- * can be shared. No `action`, so it submits to the current localized path.
- * Filters set by the home page search ride along as hidden fields.
- */
-export function TourSearchForm({ filters, sortOption }: { filters: TourFilters; sortOption: string }) {
-  const t = useTranslations("tours");
-  const { keyword, ...carried } = filters;
-  const filtered = Object.values(filters).some(Boolean) || Boolean(sortOption);
+type Props = { filters: TourFilters; sortOption: string };
+type Option = { id: string; name: string };
 
+export function TourSort({ filters, sortOption }: Props) {
+  const t = useTranslations("tours");
   return (
-    <form role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end">
-      {Object.entries(carried).map(([name, value]) =>
-        value ? <input key={name} type="hidden" name={name} value={value} /> : null,
-      )}
-      <div className="grid gap-1.5 sm:w-80">
-        <Label htmlFor="tour-keyword">{t("searchLabel")}</Label>
-        <div className="relative">
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            id="tour-keyword"
-            name="keyword"
-            type="search"
-            defaultValue={keyword}
-            maxLength={100}
-            placeholder={t("searchPlaceholder")}
-            className="pl-8"
-          />
-        </div>
-      </div>
-      <div className="grid gap-1.5 sm:w-56">
-        <Label htmlFor="tour-sort">{t("sortLabel")}</Label>
-        <NativeSelect id="tour-sort" name="sort" defaultValue={sortOption} className="w-full">
-          <NativeSelectOption value="">{t("sort.default")}</NativeSelectOption>
-          {TOUR_SORT_OPTIONS.map((option) => (
-            <NativeSelectOption key={option} value={option}>
-              {t(`sort.${TOUR_SORT_LABELS[option]}`)}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-      </div>
-      <div className="flex gap-2">
+    <form className="flex items-center gap-2">
+      {Object.entries(filters)
+        .filter(([, value]) => value)
+        .map(([key, value]) => (
+          <input type="hidden" key={key} name={key} value={value} />
+        ))}
+      <Label className="shrink-0" htmlFor="sort">
+        {t("sortLabel")}
+      </Label>
+      <NativeSelect
+        size="sm"
+        className="[&>select]:inline-flex [&>select]:items-center"
+        name="sort"
+        id="sort"
+        key={sortOption}
+        defaultValue={sortOption}
+        onChange={(event) => event.currentTarget.form?.requestSubmit()}
+      >
+        <NativeSelectOption value="">{t("sort.default")}</NativeSelectOption>
+        {TOUR_SORT_OPTIONS.map((id) => (
+          <NativeSelectOption key={id} value={id}>
+            {t(`sort.${TOUR_SORT_LABELS[id]}`)}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+      <noscript>
         <Button type="submit">{t("submit")}</Button>
-        {filtered ? (
-          <Button asChild variant="ghost">
-            <Link href="/tours">{t("reset")}</Link>
-          </Button>
-        ) : null}
-      </div>
+      </noscript>
     </form>
+  );
+}
+
+type FilterProps = Props & { destinations: Option[]; months: string[] };
+
+function FilterFields({ filters, sortOption, destinations, months }: FilterProps) {
+  const t = useTranslations("tours");
+  const h = useTranslations("home");
+  const id = useId();
+  const fields: {
+    name: "destination" | "duration" | "month" | "price";
+    label: string;
+    all: string;
+    options: Option[];
+  }[] = [
+    { name: "destination", label: t("destinationLabel"), all: t("all"), options: destinations },
+    {
+      name: "duration",
+      label: h("durationLabel"),
+      all: h("any"),
+      options: [
+        { id: "1", name: h("durationDay") },
+        { id: "2-3", name: h("durationShort") },
+        { id: "4", name: h("durationLong") },
+      ],
+    },
+    {
+      name: "price",
+      label: t("priceLabel"),
+      all: h("any"),
+      options: (["low", "mid", "high"] as const).map((id) => ({ id, name: t(id) })),
+    },
+    {
+      name: "month",
+      label: h("monthLabel"),
+      all: h("any"),
+      options: months.map((id) => ({ id, name: Number(id.slice(5)) + "/" + id.slice(0, 4) })),
+    },
+  ];
+  return (
+    <form
+      role="search"
+      className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))_auto] lg:items-end"
+    >
+      {sortOption && <input type="hidden" name="sort" value={sortOption} />}
+      <div className="grid gap-2">
+        <Label htmlFor={id + "-keyword"}>{t("searchLabel")}</Label>
+        <Input
+          id={id + "-keyword"}
+          type="search"
+          name="keyword"
+          defaultValue={filters.keyword}
+          maxLength={100}
+          placeholder={t("keywordHint")}
+          className="h-11.5"
+        />
+      </div>
+      {fields.map((field) => (
+        <div key={field.name} className="grid min-w-0 gap-2">
+          <Label htmlFor={id + field.name}>{field.label}</Label>
+          <NativeSelect className="w-full" name={field.name} id={id + field.name} defaultValue={filters[field.name]}>
+            <NativeSelectOption value="">{field.all}</NativeSelectOption>
+            {field.options.map(({ id, name }) => (
+              <NativeSelectOption key={id} value={id}>
+                {name}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        </div>
+      ))}
+      <Button type="submit" className="h-11.5 self-end">
+        {t("submit")}
+      </Button>
+    </form>
+  );
+}
+
+export function TourSearchForm(props: FilterProps) {
+  const t = useTranslations("tours");
+  const count = Object.values(props.filters).filter(Boolean).length;
+  const fields = <FilterFields key={JSON.stringify(props.filters)} {...props} />;
+  return (
+    <div className="space-y-2">
+      <Panel className="hidden md:block">{fields}</Panel>
+      <details className="group rounded-lg border bg-card md:hidden">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold">
+          <SlidersHorizontal aria-hidden="true" className="size-4" />
+          {t("filters")}
+          {count > 0 && ` (${count})`}
+          <ChevronDown aria-hidden="true" className="ml-auto size-4 group-open:rotate-180" />
+        </summary>
+        {fields}
+      </details>
+      {count > 0 && (
+        <Link href="/tours" className="inline-block text-sm font-medium text-primary underline">
+          {t("reset")}
+        </Link>
+      )}
+    </div>
   );
 }
