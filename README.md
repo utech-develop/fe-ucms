@@ -530,6 +530,7 @@ Chưa có backend nên mọi bản deploy đều chạy trên dữ liệu mẫu.
 
 ## 22. Tài liệu liên quan
 
+- Tra [yêu cầu hệ thống Unou theo mã](docs/requirements/unou-system-features.md) và [đối chiếu với triển khai FE](docs/requirements/fe-coverage.md) khi lập kế hoạch, test hoặc review.
 - [`docs/adding-a-feature.md`](docs/adding-a-feature.md): các bước thêm một feature.
 - [`docs/decisions/`](docs/decisions/README.md): 12 quyết định kiến trúc (ADR) và lý do. Đọc ADR liên quan trước khi "sửa" những chỗ trông như sai.
 - `AGENTS.md` (ở gốc và trong từng vùng của `src/`): quy tắc ngắn gọn cho người và AI coding agent. Mỗi `CLAUDE.md` chỉ chứa `@AGENTS.md`; sửa `AGENTS.md`, không sửa `CLAUDE.md`. Phần đầu `AGENTS.md` ở gốc do `next dev` tự ghi, đừng sửa tay.

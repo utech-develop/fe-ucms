@@ -6,6 +6,8 @@ Mỗi file ghi mục đích, hiện trạng repo, bố cục, component, nghiệ
 
 ## Danh mục theo hành trình
 
+Tra [bảng đối chiếu yêu cầu với FE](../requirements/fe-coverage.md) để nối tình huống nghiệm thu của màn với mã yêu cầu, bằng chứng và phần còn thiếu.
+
 | Hành trình               | Màn hình                                        | Hash prototype        |
 | ------------------------ | ----------------------------------------------- | --------------------- |
 | Khám phá tour            | [Trang chủ](trang-chu.md)                       | `#trang-chu`          |

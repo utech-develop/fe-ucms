@@ -58,6 +58,8 @@ Lý do đầy đủ nằm trong `docs/decisions/` (ADR). Muốn đổi một quy
 
 ## Quy trình
 
+- Khi lập kế hoạch và trước khi code, tìm mã trong [danh mục yêu cầu Unou](docs/requirements/unou-system-features.md), tra [độ phủ FE](docs/requirements/fe-coverage.md), đọc tài liệu của tất cả màn bị ảnh hưởng và [ADR áp dụng](docs/decisions/README.md). Danh mục bao quát toàn hệ thống. Xác định phần việc của web khách, mobile, app quản lý và backend. Nếu cần đổi ranh giới, ghi rõ quyết định cần chốt và viết ADR mới theo quy trình của repo.
+- Khi test, gắn mã với hành vi mong đợi và tình huống nghiệm thu của màn. Khi review, đối chiếu từng điều kiện với hành vi thực tế, bằng chứng kiểm thử và phần còn phụ thuộc. Khi độ phủ tăng hoặc giảm, cập nhật dòng tương ứng trong bảng độ phủ và tài liệu màn hình trong cùng thay đổi. Bảng độ phủ có ví dụ nghiệm thu vé theo TRV-1.3-05.
 - Trước khi viết hoặc sửa code liên quan đến một màn hình, tra [mục lục màn hình](docs/screens/README.md) và đọc file Markdown của màn đó. Quy tắc này áp dụng cho route, component, dữ liệu, validation, trạng thái và điều hướng ảnh hưởng đến màn.
 - Khi sửa component dùng chung, đối chiếu bảng tra component trong mục lục với các nơi sử dụng trong code. Phải đọc tài liệu của **tất cả màn bị ảnh hưởng**, kể cả khi thay đổi bắt đầu từ `src/shared`.
 - Khi đổi giao diện, component, luồng thao tác hoặc quy tắc nghiệp vụ, cập nhật các file màn hình liên quan **trong cùng thay đổi**. Ghi lại hành vi mới và tình huống nghiệm thu. Nếu thay đổi lan sang màn kế tiếp, cập nhật cả tài liệu của màn đó.
