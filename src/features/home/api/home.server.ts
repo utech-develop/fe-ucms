@@ -44,7 +44,7 @@ export const homeServerApi = {
       .sort((a, b) => a.nextDeparture!.date.localeCompare(b.nextDeparture!.date));
     return {
       // Most booked first.
-      destinations: destinations.slice(0, 6).map((destination) => ({
+      destinations: destinations.map((destination) => ({
         ...destination,
         tourCount: countTours((tour) => tour.destinationId === destination.id),
       })),
@@ -52,10 +52,13 @@ export const homeServerApi = {
       // Newest first.
       posts: [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3),
       // Only operators whose travel licence was verified are listed.
-      operators: operators.slice(0, 4).map((operator) => ({
-        ...operator,
-        tourCount: countTours((tour) => tour.operatorId === operator.id),
-      })),
+      operators: operators
+        .filter((operator) => operator.licenceVerified)
+        .slice(0, 4)
+        .map((operator) => ({
+          ...operator,
+          tourCount: countTours((tour) => tour.operatorId === operator.id),
+        })),
     };
   },
 };

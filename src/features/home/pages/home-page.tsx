@@ -44,7 +44,7 @@ function HomeView({ data, months }: { data: HomeData; months: ReturnType<typeof 
       {destinations?.length ? (
         <Section title={t("popularTitle")} action={<TextLink href="/destinations">{directory("browse")}</TextLink>}>
           <ul className="grid grid-cols-3 gap-3 min-[961px]:grid-cols-6">
-            {destinations.map((destination, index) => (
+            {destinations.slice(0, 6).map((destination, index) => (
               <li key={destination.id}>
                 <OverlayTile
                   href={`/destinations/${destination.id}`}
