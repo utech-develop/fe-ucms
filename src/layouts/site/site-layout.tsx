@@ -37,7 +37,9 @@ async function SiteHeader() {
           <Suspense>
             <LanguageSwitcher />
           </Suspense>
-          <UserMenu />
+          <Suspense>
+            <UserMenu />
+          </Suspense>
         </div>
       </div>
     </header>

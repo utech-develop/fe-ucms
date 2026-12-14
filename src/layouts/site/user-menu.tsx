@@ -3,7 +3,7 @@
 import { CircleUserRoundIcon, KeyRoundIcon, LogOutIcon, TicketIcon } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 import { useCurrentUser } from "@/shared/auth";
 import { Link } from "@/shared/i18n/navigation";
@@ -25,6 +25,7 @@ export function UserMenu() {
   const profile = useTranslations("profile");
   const locale = useLocale();
   const pathname = usePathname();
+  const search = useSearchParams().toString();
   const { user, status } = useCurrentUser();
 
   if (status === "loading") return <Skeleton className="h-8 w-24" />;
@@ -32,7 +33,9 @@ export function UserMenu() {
   if (!user) {
     return (
       <Button asChild variant="ghost" size="xl" className="px-3 text-primary hover:text-primary">
-        <Link href={{ pathname: "/login", query: { callbackUrl: pathname } }}>{t("login")}</Link>
+        <Link href={{ pathname: "/login", query: { callbackUrl: search ? `${pathname}?${search}` : pathname } }}>
+          {t("login")}
+        </Link>
       </Button>
     );
   }

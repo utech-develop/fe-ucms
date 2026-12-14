@@ -18,6 +18,8 @@ Thành phần liên quan: `LoginForm`, `ProfilePage`, `SignInPreview`, `TextFiel
 
 SSO, OTP và SMS trong artifact là mô phỏng. Cho phép đổi phương thức, đổi số và bỏ qua bước bổ sung hồ sơ. Ghi nhớ tác vụ trước đăng nhập để đưa khách quay lại. Khi phát triển theo repo, áp dụng quyết định xác thực và role customer hiện hành.
 
+Khi mở đăng nhập từ thanh đầu trang, giữ cả đường dẫn và tham số truy vấn. Sau đăng nhập, danh sách giữ bộ lọc và form giữ chỗ nhận lại lịch cùng số khách đã chọn.
+
 ## Tình huống nghiệm thu
 
 Bắt đầu từ Chuyến đi của tôi, đăng nhập thành công rồi kiểm tra đích quay lại. Thử lỗi thông tin, bước bổ sung số và tên hiển thị. Không dùng mã OTP mẫu làm quy tắc xác thực của app.

@@ -18,7 +18,7 @@ Thành phần liên quan: `ReservationRequest`, `TextField`, `TextareaField`, `R
 
 Prototype cho phép khách vãng lai gửi. Điền sẵn dữ liệu đã có nếu đăng nhập. Bắt buộc tên, số điện thoại 10 chữ số bắt đầu bằng 0 và đồng ý chia sẻ cho đơn vị được nêu tên. Email và ghi chú tùy chọn; kiểm tra định dạng email khi có nhập. Gửi thành công tạo mã và khởi tạo trạng thái đã gửi.
 
-Liên kết về chi tiết giữ ngày đang xem.
+Liên kết về chi tiết giữ ngày đang xem. Đăng nhập từ thanh đầu trang đưa khách trở lại đúng tour, ngày và số khách trong yêu cầu.
 
 ## Tình huống nghiệm thu
 
