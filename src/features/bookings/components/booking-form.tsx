@@ -10,11 +10,12 @@ import { useApiErrorMessage } from "@/shared/hooks/use-api-error-message";
 import { useUnsavedChanges } from "@/shared/hooks/use-unsaved-changes";
 import { Link } from "@/shared/i18n/navigation";
 import { Button } from "@/shared/ui/button";
+import { LoadingState, ErrorState } from "@/shared/ui/feedback/states";
 import { FieldGroup, FieldLegend, FieldSet } from "@/shared/ui/field";
 import { applyFieldErrors } from "@/shared/ui/form/apply-field-errors";
 import { NumberField, SelectField, TextareaField, TextField } from "@/shared/ui/form/form-fields";
-import { departureRates, MIN_DAYS_BEFORE_DEPARTURE } from "@/shared/utils/tour-pricing";
-import { formatCurrency, todayIso } from "@/shared/utils/format";
+import { bookableDepartures, departureRates } from "@/shared/utils/tour-pricing";
+import { formatCurrency, formatDate } from "@/shared/utils/format";
 
 import { useTourOptionsQuery } from "../api/queries";
 import { BOOKING_FORM_FIELDS, createBookingSchema, type Booking, type BookingFormValues } from "../types/booking";
@@ -45,6 +46,7 @@ export function toFormValues(booking: Booking): BookingFormValues {
 
 type Props = {
   initialValues?: Partial<BookingFormValues>;
+  editing?: boolean;
   submitLabel: string;
   /** Saves the values and returns the saved booking. Errors are shown by the form. */
   onSubmit: (values: BookingFormValues) => Promise<Booking>;
@@ -55,8 +57,10 @@ type Props = {
  * Create and edit share this form. Client-side rules come from Zod; business
  * rules come back from the API as `fieldErrors` and land on the same fields.
  */
-export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSaved }: Props) {
+export function BookingForm({ initialValues = EMPTY, editing = false, submitLabel, onSubmit, onSaved }: Props) {
   const t = useTranslations("bookings.form");
+  const table = useTranslations("table");
+  const detail = useTranslations("tourDetail");
   const tv = useTranslations("validation");
   const tc = useTranslations("common");
   const tf = useTranslations("form");
@@ -64,7 +68,8 @@ export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSa
   const errorMessage = useApiErrorMessage();
   const tours = useTourOptionsQuery();
 
-  const schema = useMemo(() => createBookingSchema(tv), [tv]);
+  const originalDate = editing ? initialValues.departureDate : undefined;
+  const schema = useMemo(() => createBookingSchema(tv, originalDate), [tv, originalDate]);
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(schema),
     defaultValues: { ...EMPTY, ...initialValues },
@@ -80,7 +85,31 @@ export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSa
   const rates = tour && departureRates(tour, date);
   const tourOptions = (tours.data ?? []).map((tour) => ({ value: tour.id, label: tour.name }));
 
+  const available = bookableDepartures(tour?.departures ?? []);
+  const dates = available.map((departure) => departure.date);
+  if (
+    editing &&
+    initialValues.tourId === tourId &&
+    initialValues.departureDate &&
+    !dates.includes(initialValues.departureDate)
+  )
+    dates.unshift(initialValues.departureDate);
+
   async function submit(values: BookingFormValues) {
+    const sameTrip =
+      editing &&
+      (["tourId", "departureDate", "adults", "children"] as const).every((key) => values[key] === initialValues[key]);
+    if (!sameTrip) {
+      const departure = available.find((item) => item.date === values.departureDate);
+      if (!departure) {
+        form.setError("departureDate", { message: t("chooseDeparture") }, { shouldFocus: true });
+        return;
+      }
+      if (values.adults + values.children > departure.seatsLeft) {
+        form.setError("adults", { message: detail("over", { seats: departure.seatsLeft }) }, { shouldFocus: true });
+        return;
+      }
+    }
     try {
       const booking = await onSubmit(values);
       form.reset(values); // clears `isDirty`, so the unsaved-changes guard lets us leave
@@ -89,6 +118,12 @@ export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSa
       if (!applyFieldErrors(error, form.setError, BOOKING_FORM_FIELDS)) toast.error(errorMessage(error));
     }
   }
+
+  if (tours.isPending) return <LoadingState label={tc("loading")} />;
+  if (tours.isError)
+    return (
+      <ErrorState title={errorMessage(tours.error)} onRetry={() => void tours.refetch()} retryLabel={table("retry")} />
+    );
 
   return (
     <form onSubmit={form.handleSubmit(submit)} noValidate className="max-w-3xl">
@@ -102,15 +137,15 @@ export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSa
               label={t("tour")}
               placeholder={t("tourPlaceholder")}
               options={tourOptions}
-              disabled={tours.isLoading}
               className="sm:col-span-2"
               required
             />
-            <TextField
+            <SelectField
               control={form.control}
               name="departureDate"
-              type="date"
-              min={todayIso(MIN_DAYS_BEFORE_DEPARTURE)}
+              options={dates.map((value) => ({ value, label: formatDate(value) }))}
+              placeholder={tour && !dates.length ? t("noDates") : t("chooseDeparture")}
+              disabled={!dates.length}
               label={t("departureDate")}
               description={t("departureHint")}
               required

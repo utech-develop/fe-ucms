@@ -48,6 +48,7 @@ export function BookingEditPage({ id }: { id: string }) {
       />
       {isEditable(booking) ? (
         <BookingForm
+          editing
           initialValues={toFormValues(booking)}
           submitLabel={t("form.submitUpdate")}
           onSubmit={(values) => mutation.mutateAsync(values)}

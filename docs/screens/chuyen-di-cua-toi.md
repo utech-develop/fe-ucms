@@ -18,6 +18,8 @@ Thành phần liên quan: `BookingsListPage`, `MyTripPage`, `BookingStatusBadge`
 
 Prototype đối chiếu điện thoại của người dùng với số đã gửi yêu cầu. Chưa đăng nhập thì mở đăng nhập và quay lại. Thiếu số thì mời bổ sung; có số nhưng chưa có chuyến thì mời tìm tour. Khi triển khai, quyền đọc đặt chỗ phải do lớp dữ liệu xác định.
 
+Khi tạo hoặc đổi chuyến, chọn lịch đang mở và đoàn không vượt số chỗ. Với phiếu cũ có ngày ngoài catalog, khách vẫn sửa được liên hệ khi giữ nguyên tour, lịch và số khách.
+
 ## Tình huống nghiệm thu
 
 Kiểm tra chặn truy cập khi chưa đăng nhập, chuyển giữa thẻ và bảng, lọc rỗng, mở phiếu từ cùng một mã. Yêu cầu mới gửi khi đăng nhập xuất hiện trong danh sách; số điện thoại trùng với một yêu cầu vãng lai không tự cấp quyền truy cập.

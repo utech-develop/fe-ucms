@@ -32,7 +32,7 @@ export type TourOption = {
   name: string;
   pricePerAdult: number;
   pricePerChild: number;
-  departures: { date: string; pricePerAdult?: number }[];
+  departures: { date: string; seatsLeft: number; pricePerAdult?: number }[];
 };
 
 /** Filters kept in the URL. Empty string = not filtered. */
@@ -49,13 +49,15 @@ export function isEditable(booking: Pick<Booking, "status">) {
   return booking.status === "pending";
 }
 
-export function createBookingSchema(t: ValidationT) {
+export function createBookingSchema(t: ValidationT, originalDate?: string) {
   return z
     .object({
       tourId: rules.requiredSelect(t),
-      departureDate: rules.requiredText(t, 10).refine((date) => date >= todayIso(MIN_DAYS_BEFORE_DEPARTURE), {
-        message: t("departureTooSoon", { days: MIN_DAYS_BEFORE_DEPARTURE }),
-      }),
+      departureDate: rules
+        .requiredText(t, 10)
+        .refine((date) => date === originalDate || date >= todayIso(MIN_DAYS_BEFORE_DEPARTURE), {
+          message: t("departureTooSoon", { days: MIN_DAYS_BEFORE_DEPARTURE }),
+        }),
       adults: rules.int(t, 1, MAX_GUESTS),
       children: rules.int(t, 0, MAX_GUESTS),
       contactName: rules.requiredText(t, 100),

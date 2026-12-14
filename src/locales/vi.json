@@ -254,6 +254,8 @@
       "tour": "Tour",
       "tourPlaceholder": "Chọn tour",
       "departureDate": "Ngày khởi hành",
+      "chooseDeparture": "Chọn lịch khởi hành còn chỗ",
+      "noDates": "Tour chưa có lịch mở đặt",
       "departureHint": "Cách hôm nay ít nhất 3 ngày.",
       "adults": "Người lớn",
       "children": "Trẻ em (dưới 12 tuổi)",

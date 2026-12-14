@@ -75,6 +75,27 @@ function tourFor(tourId: string) {
   return tour;
 }
 
+function validateDeparture(input: BookingInput) {
+  const tour = tourFor(input.tourId);
+  const departure = tour.departures.find((d) => d.date === input.departureDate);
+  const size = input.adults + input.children;
+  if (
+    !departure ||
+    departure.date < todayIso(MIN_DAYS_BEFORE_DEPARTURE) ||
+    !Number.isInteger(input.adults) ||
+    !Number.isInteger(input.children) ||
+    input.adults < 1 ||
+    input.children < 0 ||
+    size > Math.min(MAX_GUESTS, departure.seatsLeft)
+  )
+    throw new ApiError({
+      status: 422,
+      code: "VALIDATION_ERROR",
+      message: "Invalid departure",
+      hasServerMessage: false,
+    });
+}
+
 function details(input: BookingInput) {
   const tour = tourFor(input.tourId);
   const rates = departureRates(tour, input.departureDate);
@@ -104,21 +125,9 @@ export const bookingsApi = {
     return item ? receipt(item) : null;
   },
   async reserve(input: BookingInput, signedIn: boolean) {
-    const tour = tourFor(input.tourId);
-    const departure = tour.departures.find((d) => d.date === input.departureDate);
-    const size = input.adults + input.children;
-    if (
-      !departure ||
-      departure.date < todayIso(MIN_DAYS_BEFORE_DEPARTURE) ||
-      !Number.isInteger(input.adults) ||
-      !Number.isInteger(input.children) ||
-      input.adults < 1 ||
-      input.children < 0 ||
-      size > Math.min(MAX_GUESTS, departure.seatsLeft)
-    )
-      throw new Error("Invalid departure");
     if (signedIn) return (await bookingsApi.create(input)).code;
     const now = new Date().toISOString();
+    validateDeparture(input);
     const booking: Booking = {
       ...details(input),
       id: crypto.randomUUID(),
@@ -156,6 +165,7 @@ export const bookingsApi = {
   },
 
   async create(input: BookingInput): Promise<Booking> {
+    validateDeparture(input);
     sequence += 1;
     const now = new Date().toISOString();
     const booking: Booking = {
@@ -173,6 +183,13 @@ export const bookingsApi = {
 
   async update(id: string, input: BookingInput): Promise<Booking> {
     const current = findEditable(id);
+    if (
+      current.tourId !== input.tourId ||
+      current.departureDate !== input.departureDate ||
+      current.adults !== input.adults ||
+      current.children !== input.children
+    )
+      validateDeparture(input);
     const updated: Booking = { ...current, ...details(input), updatedAt: new Date().toISOString() };
     bookings = bookings.map((item) => (item.id === id ? updated : item));
     return settle(updated);

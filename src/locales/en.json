@@ -254,6 +254,8 @@
       "tour": "Tour",
       "tourPlaceholder": "Choose a tour",
       "departureDate": "Departure date",
+      "chooseDeparture": "Select an available departure",
+      "noDates": "No departures available for this tour",
       "departureHint": "At least 3 days from today.",
       "adults": "Adults",
       "children": "Children (under 12)",
