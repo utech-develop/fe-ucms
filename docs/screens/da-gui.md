@@ -18,6 +18,8 @@ Thành phần liên quan: `SentPage`, `Ticket`, `StatusSteps`.
 
 Bốn bước mẫu lần lượt là đã gửi, công ty xác nhận, đã chuyển khoản, nhận vé QR. Lần gửi đầu chỉ ở bước một. Prototype thông báo công ty gọi trong 2 giờ làm việc, giữ chỗ đến 24 giờ sau khi xác nhận. Các mốc này cần khớp cam kết vận hành khi triển khai.
 
+Ở bước đã chuyển khoản, phiếu cho biết đơn vị tổ chức gửi vé QR qua tin nhắn hai ngày trước ngày đi theo kịch bản mẫu. Trở lại phiếu sau khi hủy trong cùng phiên hiển thị trạng thái mới.
+
 ## Tình huống nghiệm thu
 
 Sau khi gửi, mã tra được với đúng số điện thoại. Mở màn khi chưa có phiếu trong tab thì tra cứu được ngay. Sao chép mã, kiểm tra phản hồi thành công và thử nhập mã ở màn tra cứu.

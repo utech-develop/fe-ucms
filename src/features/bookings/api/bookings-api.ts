@@ -25,7 +25,7 @@ let bookings: Booking[] = createMockBookings();
 let sequence = 100;
 // Guest requests never enter the signed-in demo account's list.
 const guestRequests: Booking[] = [];
-let lastReceipt: ReturnType<typeof receipt> | null = null;
+let lastBookingId: string | undefined;
 export function receipt(booking: Booking) {
   const tour = tourFor(booking.tourId);
   const operator = operators.find((o) => o.id === tour.operatorId)!;
@@ -45,7 +45,8 @@ export function receipt(booking: Booking) {
   };
 }
 export function latestReceipt() {
-  return lastReceipt;
+  const booking = [...guestRequests, ...bookings].find((item) => item.id === lastBookingId);
+  return booking ? receipt(booking) : null;
 }
 export type Receipt = ReturnType<typeof receipt>;
 
@@ -137,7 +138,7 @@ export const bookingsApi = {
       updatedAt: now,
     };
     guestRequests.push(booking);
-    lastReceipt = receipt(booking);
+    lastBookingId = booking.id;
     return booking.code;
   },
   list(params: ListParams<BookingFilters>): Promise<Page<Booking>> {
@@ -177,7 +178,7 @@ export const bookingsApi = {
       updatedAt: now,
     };
     bookings = [booking, ...bookings];
-    lastReceipt = receipt(booking);
+    lastBookingId = booking.id;
     return settle(booking);
   },
 
@@ -197,8 +198,10 @@ export const bookingsApi = {
 
   /** Cancels a pending request. */
   async remove(id: string): Promise<void> {
-    findEditable(id);
-    bookings = bookings.filter((item) => item.id !== id);
+    const current = findEditable(id);
+    bookings = bookings.map((item) =>
+      item.id === current.id ? { ...item, status: "cancelled", updatedAt: new Date().toISOString() } : item,
+    );
     return settle(undefined);
   },
 

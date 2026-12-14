@@ -395,6 +395,7 @@
     "hold": "Chỗ được giữ 24 giờ sau khi công ty xác nhận. Lưu mã để tra cứu.",
     "step0": "Đã gửi yêu cầu",
     "step1": "Công ty đã xác nhận chỗ",
+    "qrTiming": "Đơn vị lữ hành gửi mã QR qua tin nhắn 2 ngày trước ngày đi.",
     "step2": "Đã chuyển khoản giữ chỗ",
     "step3": "Đã nhận vé QR",
     "transfer": "Sử dụng mã đặt chỗ khi chuyển khoản theo hướng dẫn riêng của công ty.",

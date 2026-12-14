@@ -395,6 +395,7 @@
     "hold": "Seats are held for 24 hours after confirmation. Save your code for lookup.",
     "step0": "Request received",
     "step1": "Seats confirmed",
+    "qrTiming": "The operator sends your QR code by text two days before departure.",
     "step2": "Deposit received",
     "step3": "QR ticket received",
     "transfer": "Use your reservation code when following the operator’s payment instructions.",

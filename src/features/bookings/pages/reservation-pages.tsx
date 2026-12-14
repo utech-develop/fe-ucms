@@ -97,7 +97,7 @@ export function Ticket({ result }: { result: Receipt }) {
             steps={[
               { label: t("step0"), hint: t("wait") },
               { label: t("step1"), hint: t("transfer") },
-              { label: t("step2") },
+              { label: t("step2"), hint: t("qrTiming") },
               { label: t("step3") },
             ]}
             current={result.progressStep}

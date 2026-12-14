@@ -10,7 +10,7 @@ Route `/{locale}/account/bookings`. Chỉ dành cho tài khoản khách demo. M�
 
 ## Bố cục và component
 
-Thẻ chuyến hiển thị trạng thái, tên tour, mã, ngày, số người và lối mở phiếu. Khách chuyển sang bảng khi cần sắp xếp, sửa hoặc xóa yêu cầu đang chờ.
+Thẻ chuyến hiển thị trạng thái, tên tour, mã, ngày, số người và lối mở phiếu. Khách chuyển sang bảng khi cần sắp xếp, sửa hoặc hủy yêu cầu đang chờ.
 
 Thành phần liên quan: `BookingsListPage`, `MyTripPage`, `BookingStatusBadge`, `BookingsTable`, `Ticket`.
 
@@ -18,7 +18,7 @@ Thành phần liên quan: `BookingsListPage`, `MyTripPage`, `BookingStatusBadge`
 
 Prototype đối chiếu điện thoại của người dùng với số đã gửi yêu cầu. Chưa đăng nhập thì mở đăng nhập và quay lại. Thiếu số thì mời bổ sung; có số nhưng chưa có chuyến thì mời tìm tour. Khi triển khai, quyền đọc đặt chỗ phải do lớp dữ liệu xác định.
 
-Khi tạo hoặc đổi chuyến, chọn lịch đang mở và đoàn không vượt số chỗ. Với phiếu cũ có ngày ngoài catalog, khách vẫn sửa được liên hệ khi giữ nguyên tour, lịch và số khách.
+Hủy yêu cầu đang chờ chuyển trạng thái sang đã hủy. Mã vẫn mở được từ bảng, thẻ chuyến và màn tra cứu. Khi tạo hoặc đổi chuyến, chọn lịch đang mở và đoàn không vượt số chỗ. Với phiếu cũ có ngày ngoài catalog, khách vẫn sửa được liên hệ khi giữ nguyên tour, lịch và số khách.
 
 ## Tình huống nghiệm thu
 

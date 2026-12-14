@@ -18,6 +18,8 @@ Thành phần liên quan: `LookupPage`, `Ticket`, `StatusSteps`.
 
 Cần khớp đồng thời mã và điện thoại. Thiếu trường thì nhắc nhập đủ; sai cặp thì báo không tìm thấy. Sau khi đơn vị xác nhận mới hiển thị hướng dẫn chuyển khoản. Đổi ngày hoặc hủy qua đơn vị tổ chức.
 
+Hủy yêu cầu giữ nguyên mã và số điện thoại tra cứu. Phiếu đã hủy hiển thị trạng thái kết thúc thay cho các bước đang xử lý.
+
 ## Tình huống nghiệm thu
 
 Tra một cặp hợp lệ rồi đổi sang số khác. Xóa kết quả cũ khi không khớp. Kiểm tra hướng dẫn chuyển khoản và liên hệ đúng theo trạng thái và đơn vị.
