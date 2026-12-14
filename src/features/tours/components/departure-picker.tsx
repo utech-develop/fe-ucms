@@ -11,7 +11,7 @@ import { QuantityStepper } from "@/shared/ui/quantity-stepper";
 import { SeatAvailability } from "@/shared/ui/seat-availability";
 import { ContentSection } from "@/shared/ui/section";
 import { formatCurrency, formatDate } from "@/shared/utils/format";
-import { departureRates, MAX_GUESTS } from "@/shared/utils/tour-pricing";
+import { bookableDepartures, departureRates, MAX_GUESTS } from "@/shared/utils/tour-pricing";
 
 type Trip = {
   id: string;
@@ -22,19 +22,21 @@ type Trip = {
 export function DeparturePicker({
   tour,
   earliest,
+  requestedDate,
   info,
   terms,
 }: {
   tour: Trip;
   earliest: string;
+  requestedDate?: string;
   info: ReactNode;
   terms: ReactNode;
 }) {
   const t = useTranslations("tourDetail");
   const b = useTranslations("bookings.form");
   const locale = useLocale();
-  const available = tour.departures.filter((d) => d.date >= earliest && d.seatsLeft > 0);
-  const [date, setDate] = useState(available[0]?.date ?? "");
+  const available = bookableDepartures(tour.departures, earliest);
+  const [date, setDate] = useState(available.find((d) => d.date === requestedDate)?.date ?? available[0]?.date ?? "");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const selected = available.find((d) => d.date === date);

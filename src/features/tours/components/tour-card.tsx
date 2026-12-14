@@ -15,7 +15,7 @@ export function TourCard({ tour }: { tour: Tour }) {
   const { departure, operator } = tour;
   return (
     <MediaCard
-      href={`/tours/${tour.id}`}
+      href={`/tours/${tour.id}${departure ? `?departure=${departure.date}` : ""}`}
       labelledBy={headingId}
       media={<Scene uid={headingId} destinationId={tour.destinationId} />}
       tag={tour.category}
@@ -46,7 +46,7 @@ export function TourCard({ tour }: { tour: Tour }) {
             h("noSchedule")
           )}
         </div>
-        <Price amount={tour.pricePerAdult} from className="shrink-0 text-right" />
+        <Price amount={tour.pricePerAdult} from={!departure} className="shrink-0 text-right" />
       </MediaCardFooter>
     </MediaCard>
   );

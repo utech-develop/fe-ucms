@@ -2,14 +2,12 @@ import "server-only";
 
 import { destinations, operators, posts, tours, type MockTour } from "@/mock-data/catalog";
 
+import { bookableDepartures } from "@/shared/utils/tour-pricing";
+
 import type { HomeData, HomeTour } from "../types/home";
 
-/** First departure that still has seats. Static on purpose: the sample data does not depend on today's date. */
-function nextDeparture(tour: MockTour) {
-  return tour.departures.find((departure) => departure.seatsLeft > 0) ?? null;
-}
-
 function toHomeTour(tour: MockTour): HomeTour {
+  const nextDeparture = bookableDepartures(tour.departures)[0] ?? null;
   return {
     id: tour.id,
     name: tour.name,
@@ -18,8 +16,8 @@ function toHomeTour(tour: MockTour): HomeTour {
     durationDays: tour.durationDays,
     departureFrom: tour.departureFrom,
     operatorName: operators.find((operator) => operator.id === tour.operatorId)?.name ?? "",
-    pricePerAdult: tour.pricePerAdult,
-    nextDeparture: nextDeparture(tour),
+    pricePerAdult: nextDeparture?.pricePerAdult ?? tour.pricePerAdult,
+    nextDeparture,
   };
 }
 
@@ -40,16 +38,17 @@ export const homeServerApi = {
     return tours.filter((t) => t[field] === id).map(toHomeTour);
   },
   async load(): Promise<HomeData> {
-    const upcoming = [...tours].sort(
-      (a, b) => Date.parse(nextDeparture(a)?.date ?? "9999-12-31") - Date.parse(nextDeparture(b)?.date ?? "9999-12-31"),
-    );
+    const upcoming = tours
+      .map(toHomeTour)
+      .filter((tour) => tour.nextDeparture)
+      .sort((a, b) => a.nextDeparture!.date.localeCompare(b.nextDeparture!.date));
     return {
       // Most booked first.
       destinations: destinations.slice(0, 6).map((destination) => ({
         ...destination,
         tourCount: countTours((tour) => tour.destinationId === destination.id),
       })),
-      upcoming: { items: upcoming.slice(0, 6).map(toHomeTour), total: tours.length },
+      upcoming: { items: upcoming.slice(0, 6), total: tours.length },
       // Newest first.
       posts: [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3),
       // Only operators whose travel licence was verified are listed.

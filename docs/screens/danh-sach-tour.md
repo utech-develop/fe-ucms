@@ -18,6 +18,8 @@ Thành phần liên quan: `TourSearchForm`, `TourSort`, `TourCard`, `ToursPagina
 
 Kết hợp điểm đến, thời lượng, khoảng giá mỗi người và tháng. Sắp xếp theo khởi hành sớm hoặc giá hai chiều. Xóa lọc để quay về toàn bộ kết quả. Trong prototype chọn một dòng sẽ mở chi tiết đúng tour.
 
+Với mỗi tour, lấy ngày sớm nhất còn mở thỏa cả tháng và khoảng giá đang lọc. Giá và số chỗ trên thẻ thuộc cùng ngày. Sắp xếp giá dùng số tiền đang hiển thị. Khi mở thẻ, tham số `departure` đưa đúng lịch sang chi tiết.
+
 ## Tình huống nghiệm thu
 
 Thử nhiều điều kiện đến khi hết kết quả, xóa lọc rồi đổi sắp xếp. Số kết quả và thứ tự phải khớp; giữ bộ lọc khi đổi trang trong repo. Ưu tiên để khách thấy tour đầu tiên sớm trên mobile.

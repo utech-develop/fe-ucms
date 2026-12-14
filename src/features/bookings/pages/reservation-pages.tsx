@@ -36,7 +36,7 @@ export function ReservationRequest({ trip }: { trip: Selection | null }) {
     );
   return (
     <>
-      <Link className="text-primary underline" href={`/tours/${trip.tourId}`}>
+      <Link className="text-primary underline" href={`/tours/${trip.tourId}?departure=${trip.departureDate}`}>
         {t("back")}
       </Link>
       <PageHeader title={t("request")} />

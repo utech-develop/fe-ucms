@@ -16,7 +16,7 @@ export function UpcomingTourCard({ tour, index }: { tour: HomeTour; index: numbe
 
   return (
     <MediaCard
-      href={`/tours/${tour.id}`}
+      href={`/tours/${tour.id}${next ? `?departure=${next.date}` : ""}`}
       labelledBy={headingId}
       tag={tour.category}
       media={<Scene destinationId={tour.destinationId} variant={index % 3} uid={headingId} />}
@@ -42,7 +42,7 @@ export function UpcomingTourCard({ tour, index }: { tour: HomeTour; index: numbe
             <span className="text-muted-foreground">{t("noSchedule")}</span>
           )}
         </span>
-        <Price amount={tour.pricePerAdult} from className="text-right" />
+        <Price amount={tour.pricePerAdult} from={!next} className="text-right" />
       </MediaCardFooter>
     </MediaCard>
   );

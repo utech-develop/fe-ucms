@@ -18,6 +18,8 @@ Thành phần liên quan: `DirectoryDetail`, `Monogram`, `VerifiedBadge`, `Upcom
 
 Mã doanh nghiệp quyết định hồ sơ, hotline và tập tour; khách có thể tới từ thẻ công ty hoặc chi tiết tour. Mã không tồn tại dùng màn không tìm thấy.
 
+Thẻ tour liên quan hiển thị ngày còn nhận đặt và đơn giá tương ứng. Bấm thẻ để mở đúng tour của đơn vị với ngày đó.
+
 ## Tình huống nghiệm thu
 
 Mở từ một tour và đối chiếu tên nhà tổ chức; tất cả tour đề xuất phải thuộc cùng công ty.

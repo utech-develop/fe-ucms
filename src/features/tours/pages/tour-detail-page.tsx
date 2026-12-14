@@ -14,7 +14,7 @@ import { MIN_DAYS_BEFORE_DEPARTURE } from "@/shared/utils/tour-pricing";
 import { toursServerApi } from "../api/tours.server";
 import { DeparturePicker } from "../components/departure-picker";
 
-export async function TourDetailPage({ id }: { id: string }) {
+export async function TourDetailPage({ id, departure }: { id: string; departure?: string }) {
   const [tour, t] = await Promise.all([toursServerApi.detail(id), getTranslations()]);
   if (!tour) notFound();
   const d = await getTranslations("tourDetail");
@@ -42,6 +42,8 @@ export async function TourDetailPage({ id }: { id: string }) {
         {d("shortcut")}
       </a>
       <DeparturePicker
+        key={id + (departure ?? "")}
+        requestedDate={departure}
         tour={{
           id: tour.id,
           departures: tour.departures,

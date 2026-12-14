@@ -18,6 +18,8 @@ Thành phần liên quan: `DirectoryDetail`, `ToursListPage`, `TourSearchForm`, 
 
 Khởi tạo điều kiện điểm đến từ địa danh đang xem. Giá, thời lượng và tháng tiếp tục thu hẹp tập tour. Khi thay đổi điểm đến, tiêu đề và danh sách phải cùng phản ánh lựa chọn.
 
+Bộ lọc tháng và giá áp dụng lên từng lịch mở của đúng điểm đến. Thẻ kết quả mang ngày đang hiển thị sang chi tiết tour.
+
 ## Tình huống nghiệm thu
 
 Mở từ danh mục rồi lọc theo tháng. Kiểm tra tất cả tour cùng địa danh và có đường bỏ bớt điều kiện khi rỗng.

@@ -10,11 +10,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? { title: tour.name, description: tour.summary, alternates: localizedAlternates("/tours/" + id, locale) }
     : {};
 }
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props) {
   const { id } = await params;
+  const { departure } = await searchParams;
   return (
     <PageContainer>
-      <TourDetailPage id={id} />
+      <TourDetailPage id={id} departure={typeof departure === "string" ? departure : undefined} />
     </PageContainer>
   );
 }

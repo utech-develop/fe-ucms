@@ -16,7 +16,9 @@ Thành phần liên quan: `HeroSearchForm`, `SearchableSelect`, `NativeSelect`, 
 
 ## Hành vi và nghiệp vụ
 
-Điểm đến, tháng và thời lượng đều cho phép để mở. Khi tìm, mang điều kiện sang danh sách. Ô địa danh đưa đến tour của đúng nơi. Bấm thẻ tour sắp đi để mở trang chi tiết của tour đó. Thẻ tour cho biết giá từ, lịch gần nhất và số chỗ; có nhãn khi chưa có lịch.
+Điểm đến, tháng và thời lượng đều cho phép để mở. Khi tìm, mang điều kiện sang danh sách. Ô địa danh đưa đến tour của đúng nơi. Bấm thẻ tour sắp đi để mở trang chi tiết của tour đó. Thẻ tour sắp đi cho biết lịch, giá và số chỗ của chuyến.
+
+Khối sắp khởi hành chỉ lấy các chuyến còn chỗ và đủ thời hạn đặt trước ba ngày, theo ngày gần nhất. Thẻ ghi giá người lớn của chính ngày đó.
 
 ## Tình huống nghiệm thu
 

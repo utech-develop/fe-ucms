@@ -20,6 +20,8 @@ Chọn ngày còn chỗ, khởi tạo 2 người lớn và 0 trẻ em. Người 
 
 Bản triển khai dùng giới hạn của form đặt chỗ hiện tại: tối đa 20 khách, đặt trước ít nhất 3 ngày. Ngày đã đóng và ngày hết chỗ vẫn xem được trong bảng. Với tour chưa có nội dung chi tiết, từng mục hiển thị trạng thái đang cập nhật.
 
+Khi mở từ thẻ, ưu tiên ngày trong tham số `departure`. Nếu ngày sai, đã đóng hoặc hết chỗ, chọn ngày còn đặt được sớm nhất. Thử mở Hạ Long từ bộ lọc tháng 1 rồi so ngày trên thẻ, hộp đặt và phiếu gửi yêu cầu.
+
 ## Tình huống nghiệm thu
 
 Đổi ngày ở bảng và ở hộp đặt, kiểm tra cùng lựa chọn và cùng giá. Thử vượt số chỗ, sau đó giảm khách và mở form. Form phải nhận đúng tour, ngày, đoàn và tổng tiền. Quy tắc cho trẻ dưới 5 tuổi chưa được prototype mô tả.
