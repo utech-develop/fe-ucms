@@ -6,13 +6,13 @@ Khách đã đăng nhập tìm lại các yêu cầu và mở chi tiết mà kh�
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#cua-toi).
 
-Route gần nhất `/{locale}/account/bookings`. Repo có `BookingsTable`, bộ lọc và hành động sửa/xóa theo điều kiện của feature `bookings`.
+Route `/{locale}/account/bookings`. Chỉ dành cho tài khoản khách demo. Mặc định dùng thẻ chuyến, hỗ trợ lọc, phân trang và chuyển sang bảng quản lý. Bấm vào thẻ hoặc mã trong bảng để mở phiếu tại /account/bookings/[id]. Yêu cầu gửi với tư cách khách vãng lai được tra bằng mã và điện thoại, lưu riêng với danh sách tài khoản.
 
 ## Bố cục và component
 
-Danh sách từng chuyến có hình tour, mã, ngày, số người lớn/trẻ em, trạng thái và liên kết chi tiết. Trạng thái trống có hành động tìm tour hoặc bổ sung điện thoại.
+Thẻ chuyến hiển thị trạng thái, tên tour, mã, ngày, số người và lối mở phiếu. Khách chuyển sang bảng khi cần sắp xếp, sửa hoặc xóa yêu cầu đang chờ.
 
-Thành phần liên quan: `ListRow`, `Scene`, `BookingsTable`, `BookingFilters`, `BookingStatusBadge`, `EmptyState`.
+Thành phần liên quan: `BookingsListPage`, `MyTripPage`, `BookingStatusBadge`, `BookingsTable`, `Ticket`.
 
 ## Hành vi và nghiệp vụ
 
@@ -20,6 +20,6 @@ Prototype đối chiếu điện thoại của người dùng với số đã g�
 
 ## Tình huống nghiệm thu
 
-Kiểm tra riêng bốn trường hợp chưa đăng nhập, thiếu số, chưa có chuyến và có nhiều chuyến. Chọn chi tiết phải mở đúng mã. Che dữ liệu cá nhân hiển thị trong danh sách theo quy tắc repo.
+Kiểm tra chặn truy cập khi chưa đăng nhập, chuyển giữa thẻ và bảng, lọc rỗng, mở phiếu từ cùng một mã. Yêu cầu mới gửi khi đăng nhập xuất hiện trong danh sách; số điện thoại trùng với một yêu cầu vãng lai không tự cấp quyền truy cập.
 
 [Mục lục màn hình](README.md)

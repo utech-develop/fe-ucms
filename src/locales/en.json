@@ -402,7 +402,10 @@
     "optional": "Contact the operator to change the date or cancel.",
     "cancelled": "Reservation cancelled",
     "contact": "Contact {operator}",
-    "summary": "Trip summary"
+    "summary": "Trip summary",
+    "cards": "Trip cards",
+    "table": "Manage as table",
+    "details": "View details"
   },
   "profile": {
     "title": "Contact profile",

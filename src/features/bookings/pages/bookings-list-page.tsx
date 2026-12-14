@@ -1,5 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import { Chip } from "@/shared/ui/chip";
+import { DataTablePagination } from "@/shared/ui/data-table/data-table-pagination";
+import { BookingStatusBadge } from "../components/booking-status-badge";
+import { formatDate } from "@/shared/utils/format";
 import { PlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -19,6 +24,8 @@ const DEFAULT_SORT = { field: "createdAt", direction: "desc" } as const;
 
 export function BookingsListPage() {
   const t = useTranslations("bookings");
+  const [asTable, setAsTable] = useState(false);
+  const r = useTranslations("reservation");
   const errorMessage = useApiErrorMessage();
   const list = useListUrlState({
     filterDefaults: BOOKING_FILTER_DEFAULTS,
@@ -31,7 +38,7 @@ export function BookingsListPage() {
   return (
     <>
       <PageHeader
-        title={t("title")}
+        title={r("trips")}
         description={t("description")}
         actions={
           <Can permission="booking:create">
@@ -45,18 +52,50 @@ export function BookingsListPage() {
         }
       />
       <BookingFilters value={filters} onChange={list.setFilters} onReset={list.resetFilters} />
-      <BookingsTable
-        data={query.data}
-        sort={list.params.sort}
-        onSortChange={list.setSort}
-        onPageChange={list.setPage}
-        onSizeChange={list.setSize}
-        isLoading={query.isPending}
-        isFetching={query.isFetching && !query.isPending}
-        error={query.isError ? errorMessage(query.error) : null}
-        onRetry={() => void query.refetch()}
-        filtered={Boolean(filters.keyword || filters.status)}
-      />
+      <div className="flex gap-2">
+        <Chip selected={!asTable} onClick={() => setAsTable(false)}>
+          {r("cards")}
+        </Chip>
+        <Chip selected={asTable} onClick={() => setAsTable(true)}>
+          {r("table")}
+        </Chip>
+      </div>
+      {!asTable && query.data?.items.length ? (
+        <>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {query.data.items.map((row) => (
+              <li key={row.id}>
+                <Link
+                  href={`/account/bookings/${row.id}`}
+                  className="flex h-full flex-col items-start gap-2 rounded-lg border bg-card p-5 hover:border-primary"
+                >
+                  <BookingStatusBadge status={row.status} />
+                  <h2 className="text-lg font-bold">{row.tourName}</h2>
+                  <p>
+                    {row.code} · {formatDate(row.departureDate)}
+                  </p>
+                  <p>{r("group", { adults: row.adults, children: row.children })}</p>
+                  <span className="mt-auto text-sm font-bold text-primary">{r("details")} →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <DataTablePagination {...query.data} onPageChange={list.setPage} onSizeChange={list.setSize} />
+        </>
+      ) : (
+        <BookingsTable
+          data={query.data}
+          sort={list.params.sort}
+          onSortChange={list.setSort}
+          onPageChange={list.setPage}
+          onSizeChange={list.setSize}
+          isLoading={query.isPending}
+          isFetching={query.isFetching && !query.isPending}
+          error={query.isError ? errorMessage(query.error) : null}
+          onRetry={() => void query.refetch()}
+          filtered={Boolean(filters.keyword || filters.status)}
+        />
+      )}
     </>
   );
 }

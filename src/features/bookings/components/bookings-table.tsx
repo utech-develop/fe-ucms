@@ -36,7 +36,11 @@ export function BookingsTable({ filtered, ...props }: Props) {
       id: "code",
       header: t("columns.code"),
       sortField: "code",
-      cell: (row) => <span className="font-medium whitespace-nowrap">{row.code}</span>,
+      cell: (row) => (
+        <Link className="font-medium whitespace-nowrap text-primary underline" href={`/account/bookings/${row.id}`}>
+          {row.code}
+        </Link>
+      ),
     },
     {
       id: "tour",

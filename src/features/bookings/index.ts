@@ -4,3 +4,4 @@ export { BookingEditPage } from "./pages/booking-edit-page";
 export { BookingsListPage } from "./pages/bookings-list-page";
 export { ReservationRequest, SentPage, LookupPage } from "./pages/reservation-pages";
 export { RequestPage } from "./pages/request-page";
+export { MyTripPage } from "./pages/my-trip-page";

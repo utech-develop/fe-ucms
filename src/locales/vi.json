@@ -402,7 +402,10 @@
     "optional": "Liên hệ đơn vị tổ chức để đổi ngày hoặc hủy.",
     "cancelled": "Yêu cầu đã hủy",
     "contact": "Liên hệ {operator}",
-    "summary": "Tóm tắt chuyến đi"
+    "summary": "Tóm tắt chuyến đi",
+    "cards": "Thẻ chuyến đi",
+    "table": "Quản lý dạng bảng",
+    "details": "Xem chi tiết"
   },
   "profile": {
     "title": "Thông tin liên hệ",
