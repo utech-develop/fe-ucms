@@ -23,6 +23,7 @@ async function SiteHeader() {
         >
           <NavLink href="/tours">{t("tours")}</NavLink>
           <NavLink href="/destinations">{t("destinations")}</NavLink>
+          <NavLink href="/explore">{t("explore")}</NavLink>
           <NavLink href="/guides">{t("guides")}</NavLink>
           <NavLink href="/operators">{t("operators")}</NavLink>
         </nav>

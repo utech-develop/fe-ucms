@@ -6,13 +6,13 @@ Cá nhân hóa hình đại diện trên bản đồ và bảng xếp hạng.
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#nhan-vat).
 
-Chưa có route nhân vật.
+Route `/{locale}/explore/character`. Tùy chỉnh tên và bảy nhóm ngoại hình. Xem trước, tạo ngẫu nhiên hoặc lưu để quay về bản đồ. Bản nháp tách khỏi nhân vật đã lưu cho tới khi bấm Lưu.
 
 ## Bố cục và component
 
 Preview nhân vật và tên cạnh vùng cấu hình. Bộ chọn gồm màu da, kiểu và màu tóc, trang phục, màu áo, mũ và phụ kiện. Có lưu và tạo ngẫu nhiên.
 
-Thành phần liên quan: Preview avatar, ô tên, bộ chọn màu, bộ chọn phụ kiện, `Button`.
+Thành phần liên quan: `CharacterPage`, `Portrait`, `Chip`.
 
 ## Hành vi và nghiệp vụ
 

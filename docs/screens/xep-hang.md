@@ -6,13 +6,13 @@ Xem thành tích khám phá của bản thân và người chơi trong kỳ.
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#xep-hang).
 
-Chưa có route bảng xếp hạng.
+Route `/{locale}/explore/ranking`. Top ba, top mười, vị trí cá nhân ngoài top và huy hiệu theo miền. Chọn kỳ để xem tổng, tháng hiện tại hoặc bảy ngày theo giờ Việt Nam. Đăng nhập trong cùng tab để đưa tiến trình của khách vào tài khoản demo. Người chơi còn lại dùng số liệu mẫu.
 
 ## Bố cục và component
 
 Chọn mọi lúc, tháng này hoặc 7 ngày qua; bục top ba, bảng top mười với hạng, người chơi, avatar, huy hiệu, lần gần nhất và số địa điểm; có dòng cá nhân nếu ngoài top mười.
 
-Thành phần liên quan: Bộ chọn kỳ, bục xếp hạng, `Table`, avatar, `Badge`, `Callout`.
+Thành phần liên quan: `RankingPage`, `Portrait`, `Chip`.
 
 ## Hành vi và nghiệp vụ
 

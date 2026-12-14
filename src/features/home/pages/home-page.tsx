@@ -24,6 +24,7 @@ export async function HomePage() {
 function HomeView({ data, months }: { data: HomeData; months: ReturnType<typeof upcomingMonths> }) {
   const t = useTranslations("home");
   const directory = useTranslations("directory");
+  const nav = useTranslations("nav");
   const { destinations, upcoming, posts, operators } = data;
 
   return (
@@ -88,6 +89,9 @@ function HomeView({ data, months }: { data: HomeData; months: ReturnType<typeof 
         </ol>
       </Section>
 
+      <Section tone="alt" title={nav("explore")} action={<TextLink href="/explore">{nav("explore")} →</TextLink>}>
+        <p>{directory("mapHint")}</p>
+      </Section>
       {posts?.length ? (
         <Section tone="alt" title={t("guidesTitle")} action={<TextLink href="/guides">{directory("browse")}</TextLink>}>
           <ul className="grid gap-5 min-[601px]:grid-cols-2 min-[961px]:grid-cols-3">

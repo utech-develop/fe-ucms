@@ -6,7 +6,7 @@ Giúp khách có kế hoạch tìm ngay một chuyến và khách chưa quyết 
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#trang-chu).
 
-Route `/{locale}`, feature `home`, trang `HomePage`. Thẻ địa danh, tour, bài cẩm nang và doanh nghiệp đều dẫn đến trang tương ứng. Header thu gọn nhãn tra cứu trên điện thoại.
+Route `/{locale}`, feature `home`, trang `HomePage`. Thẻ địa danh, tour, bài cẩm nang và doanh nghiệp đều dẫn đến trang tương ứng. Khối bản đồ dẫn đến /explore. Header thu gọn nhãn tra cứu trên điện thoại.
 
 ## Bố cục và component
 

@@ -8,7 +8,17 @@ import { localizePath, routing } from "@/shared/i18n/routing";
 export const dynamic = "force-dynamic";
 
 /** Public pages. Add each new public route here (and destination/tour detail URLs when they exist). */
-const PUBLIC_PATHS = ["/", "/tours", "/privacy", "/destinations", "/guides", "/operators"];
+const PUBLIC_PATHS = [
+  "/",
+  "/tours",
+  "/privacy",
+  "/destinations",
+  "/guides",
+  "/operators",
+  "/explore",
+  "/explore/ranking",
+  "/explore/character",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl();
