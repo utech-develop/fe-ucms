@@ -6,13 +6,13 @@ Giúp khách lưu bằng chứng đã gửi và biết khi nào nhà tổ chức
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#da-gui).
 
-Chưa có route xác nhận riêng. Luồng tạo trong repo hiện quay về danh sách đặt chỗ.
+Route `/{locale}/bookings/sent`. Hiển thị phiếu của lần gửi thành công gần nhất trong bộ nhớ tab, có nút sao chép mã, bước hiện tại, số liên hệ đã che và hotline. Mở lại sau khi tải lại trang sẽ hiện form tra cứu.
 
 ## Bố cục và component
 
 Mã đặt chỗ ở đầu, tóm tắt chuyến, tiến trình bốn bước, điện thoại nhận cuộc gọi, hotline, thời hạn giữ và hai lối đi tiếp: tra cứu hoặc xem tour khác.
 
-Thành phần liên quan: `StatusSteps`, `Panel`, `Callout`, `TextLink`.
+Thành phần liên quan: `SentPage`, `Ticket`, `StatusSteps`.
 
 ## Hành vi và nghiệp vụ
 
@@ -20,6 +20,6 @@ Bốn bước mẫu lần lượt là đã gửi, công ty xác nhận, đã chu
 
 ## Tình huống nghiệm thu
 
-Sau khi gửi, mã tra được với đúng số điện thoại. Mở màn khi chưa có yêu cầu thì prototype quay về danh sách tour. Đề xuất thêm thao tác sao chép mã.
+Sau khi gửi, mã tra được với đúng số điện thoại. Mở màn khi chưa có phiếu trong tab thì tra cứu được ngay. Sao chép mã, kiểm tra phản hồi thành công và thử nhập mã ở màn tra cứu.
 
 [Mục lục màn hình](README.md)

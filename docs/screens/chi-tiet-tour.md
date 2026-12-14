@@ -6,7 +6,7 @@ Cho khách kiểm tra chuyến, chi phí, nhà tổ chức và điều kiện h�
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#tour-halong-2n1d).
 
-Route công khai `/{locale}/tours/[id]` dùng mã tour của catalog. Mã không tồn tại trả về màn 404. Trang chủ và danh sách cùng mở route này. Tên nhà tổ chức mở hồ sơ.
+Route công khai `/{locale}/tours/[id]` dùng mã tour của catalog. Mã không tồn tại trả về màn 404. Trang chủ và danh sách cùng mở route này. Tên nhà tổ chức mở hồ sơ. CTA giữ chỗ chuyển sang /bookings/request với tour, ngày, người lớn và trẻ em đã chọn.
 
 ## Bố cục và component
 

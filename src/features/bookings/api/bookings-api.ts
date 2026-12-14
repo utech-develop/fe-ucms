@@ -1,6 +1,8 @@
 import { departureRates } from "@/shared/utils/tour-pricing";
 import { createMockBookings } from "@/mock-data/bookings";
-import { tours } from "@/mock-data/catalog";
+import { maskPhone, todayIso } from "@/shared/utils/format";
+import { MIN_DAYS_BEFORE_DEPARTURE, MAX_GUESTS } from "@/shared/utils/tour-pricing";
+import { operators, tours } from "@/mock-data/catalog";
 import { ApiError } from "@/shared/api/api-error";
 import { paginate } from "@/shared/api/paginate";
 import type { ListParams, Page } from "@/shared/api/types";
@@ -21,6 +23,31 @@ import {
  */
 let bookings: Booking[] = createMockBookings();
 let sequence = 100;
+// Guest requests never enter the signed-in demo account's list.
+const guestRequests: Booking[] = [];
+let lastReceipt: ReturnType<typeof receipt> | null = null;
+export function receipt(booking: Booking) {
+  const tour = tourFor(booking.tourId);
+  const operator = operators.find((o) => o.id === tour.operatorId)!;
+  const { code, tourName, departureDate, adults, children, totalPrice, status } = booking;
+  return {
+    code,
+    tourName,
+    departureDate,
+    adults,
+    children,
+    totalPrice,
+    status,
+    progressStep: booking.progressStep ?? (status === "pending" ? 0 : status === "confirmed" ? 1 : 3),
+    operator: operator.name,
+    hotline: operator.hotline,
+    contactPhone: maskPhone(booking.contactPhone),
+  };
+}
+export function latestReceipt() {
+  return lastReceipt;
+}
+export type Receipt = ReturnType<typeof receipt>;
 
 /** Short pause so loading states show up as they would with a network call. */
 function settle<T>(value: T, ms = 150): Promise<T> {
@@ -70,6 +97,40 @@ function isSortable(field: string): field is (typeof BOOKING_SORTABLE_FIELDS)[nu
 }
 
 export const bookingsApi = {
+  async lookup(code: string, phone: string) {
+    const item = [...guestRequests, ...bookings].find(
+      (b) => b.code === code.trim().toUpperCase() && b.contactPhone === phone.trim(),
+    );
+    return item ? receipt(item) : null;
+  },
+  async reserve(input: BookingInput, signedIn: boolean) {
+    const tour = tourFor(input.tourId);
+    const departure = tour.departures.find((d) => d.date === input.departureDate);
+    const size = input.adults + input.children;
+    if (
+      !departure ||
+      departure.date < todayIso(MIN_DAYS_BEFORE_DEPARTURE) ||
+      !Number.isInteger(input.adults) ||
+      !Number.isInteger(input.children) ||
+      input.adults < 1 ||
+      input.children < 0 ||
+      size > Math.min(MAX_GUESTS, departure.seatsLeft)
+    )
+      throw new Error("Invalid departure");
+    if (signedIn) return (await bookingsApi.create(input)).code;
+    const now = new Date().toISOString();
+    const booking: Booking = {
+      ...details(input),
+      id: crypto.randomUUID(),
+      code: "OVN-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
+      status: "pending",
+      createdAt: now,
+      updatedAt: now,
+    };
+    guestRequests.push(booking);
+    lastReceipt = receipt(booking);
+    return booking.code;
+  },
   list(params: ListParams<BookingFilters>): Promise<Page<Booking>> {
     const keyword = params.filters?.keyword.trim().toLowerCase() ?? "";
     const status = params.filters?.status ?? "";
@@ -106,6 +167,7 @@ export const bookingsApi = {
       updatedAt: now,
     };
     bookings = [booking, ...bookings];
+    lastReceipt = receipt(booking);
     return settle(booking);
   },
 

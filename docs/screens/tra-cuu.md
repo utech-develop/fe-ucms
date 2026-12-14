@@ -6,13 +6,13 @@ Cho khách tra tình trạng chuyến mà không cần đăng nhập.
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#tra-cuu).
 
-Chưa có route tra cứu bằng mã và điện thoại. Nút tra cứu trong header repo dẫn tới danh sách tài khoản.
+Route `/{locale}/bookings/lookup`. Header và footer dẫn đến tra cứu công khai. Cần khớp cả mã và điện thoại; mã được chuẩn hóa chữ hoa. Ví dụ OVN-1002 ở bước xác nhận, OVN-1006 đã đặt cọc. Số thử cho cả hai là 0912345678. Đổi trường nhập sẽ xóa kết quả cũ.
 
 ## Bố cục và component
 
 Hai trường mã, số điện thoại và nút tra cứu. Kết quả gồm phiếu chuyến, các bước trạng thái, hướng dẫn theo bước và hotline của đơn vị.
 
-Thành phần liên quan: `TextField`, `StatusSteps`, `Panel`, `Callout`.
+Thành phần liên quan: `LookupPage`, `Ticket`, `StatusSteps`.
 
 ## Hành vi và nghiệp vụ
 

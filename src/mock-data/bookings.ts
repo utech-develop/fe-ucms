@@ -17,6 +17,7 @@ export type MockBooking = {
   note: string | null;
   totalPrice: number;
   status: MockBookingStatus;
+  progressStep?: 0 | 1 | 2 | 3;
   createdAt: string;
   updatedAt: string;
 };
@@ -52,6 +53,7 @@ export function createMockBookings(): MockBooking[] {
       note: index % 4 === 0 ? "Cần phòng tầng thấp" : null,
       totalPrice: adults * tour.pricePerAdult + children * tour.pricePerChild,
       status: statuses[index % statuses.length],
+      progressStep: index % 4 === 2 ? 3 : index % 4 === 1 ? (index % 8 === 1 ? 1 : 2) : 0,
       createdAt,
       updatedAt: createdAt,
     };

@@ -34,7 +34,8 @@
     "homeLabel": "Ovenote Du lịch, trang chủ",
     "destinations": "Điểm đến",
     "guides": "Cẩm nang",
-    "operators": "Đơn vị lữ hành"
+    "operators": "Đơn vị lữ hành",
+    "lookupShort": "Tra cứu"
   },
   "footer": {
     "about": "Tour do các doanh nghiệp lữ hành đã xác minh đăng trên Ovenote. Ovenote nhận yêu cầu giữ chỗ và chuyển cho doanh nghiệp gọi xác nhận.",
@@ -347,7 +348,7 @@
     "adultAge": "Từ 12 tuổi",
     "childAge": "5–11 tuổi · {price}",
     "over": "Chỉ còn {seats} chỗ. Hãy giảm số khách hoặc chọn ngày khác.",
-    "request": "Gửi yêu cầu giữ chỗ",
+    "request": "Tiếp tục giữ chỗ",
     "followup": "Chưa cần thanh toán. Đơn vị lữ hành sẽ gọi xác nhận trong 2 giờ làm việc.",
     "empty": "Chưa có ngày khởi hành mở đặt chỗ.",
     "shortcut": "Xem lịch và giữ chỗ"
@@ -368,8 +369,40 @@
     "partnerHelp": "Liên hệ cổng du lịch để tìm hiểu cách giới thiệu tour của doanh nghiệp."
   },
   "reservation": {
+    "request": "Yêu cầu giữ chỗ",
+    "sent": "Đã gửi yêu cầu giữ chỗ",
+    "lookup": "Tra cứu đặt chỗ",
+    "lookupHint": "Nhập mã và số điện thoại đã dùng để gửi yêu cầu.",
+    "code": "Mã đặt chỗ",
     "phone": "Số điện thoại",
-    "name": "Họ và tên"
+    "submit": "Gửi yêu cầu giữ chỗ",
+    "agree": "Tôi đồng ý chuyển thông tin liên hệ cho {operator} và đã đọc chính sách hủy của tour.",
+    "name": "Họ và tên",
+    "email": "Email (tùy chọn)",
+    "note": "Ghi chú (tùy chọn)",
+    "back": "Quay lại tour",
+    "choose": "Chọn tour và ngày khởi hành để tiếp tục.",
+    "find": "Tìm tour",
+    "missing": "Không tìm thấy đặt chỗ khớp cả mã và số điện thoại.",
+    "copy": "Sao chép mã",
+    "copied": "Đã sao chép mã",
+    "copyFail": "Hãy chọn mã để sao chép thủ công.",
+    "wait": "Công ty sẽ gọi xác nhận trong 2 giờ làm việc. Bạn chưa cần chuyển khoản.",
+    "hold": "Chỗ được giữ 24 giờ sau khi công ty xác nhận. Lưu mã để tra cứu.",
+    "step0": "Đã gửi yêu cầu",
+    "step1": "Công ty đã xác nhận chỗ",
+    "step2": "Đã chuyển khoản giữ chỗ",
+    "step3": "Đã nhận vé QR",
+    "transfer": "Sử dụng mã đặt chỗ khi chuyển khoản theo hướng dẫn riêng của công ty.",
+    "invalid": "Lịch đã đóng hoặc đoàn vượt số chỗ. Vui lòng chọn lại.",
+    "demo": "Thử dữ liệu mẫu: OVN-1002 · 0912345678",
+    "group": "{adults} người lớn · {children} trẻ em",
+    "memory": "Bản mẫu giữ yêu cầu mới trong thẻ trình duyệt này đến khi tải lại trang.",
+    "trips": "Chuyến đi của tôi",
+    "optional": "Liên hệ đơn vị tổ chức để đổi ngày hoặc hủy.",
+    "cancelled": "Yêu cầu đã hủy",
+    "contact": "Liên hệ {operator}",
+    "summary": "Tóm tắt chuyến đi"
   },
   "profile": {
     "title": "Thông tin liên hệ",

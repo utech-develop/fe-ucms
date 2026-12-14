@@ -132,7 +132,7 @@ export function DeparturePicker({
                 <Button size="xl" asChild>
                   <Link
                     href={{
-                      pathname: "/account/bookings/new",
+                      pathname: "/bookings/request",
                       query: { tourId: tour.id, departureDate: date, adults, children },
                     }}
                   >

@@ -156,7 +156,6 @@ export function BookingForm({ initialValues = EMPTY, submitLabel, onSubmit, onSa
               type="email"
               label={t("contactEmail")}
               autoComplete="email"
-              required
             />
             <TextareaField
               control={form.control}

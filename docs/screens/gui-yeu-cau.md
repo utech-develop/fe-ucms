@@ -6,13 +6,13 @@ Thu liên hệ để đúng công ty xác nhận chuyến khách vừa chọn.
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#dat-cho).
 
-Route gần nhất `/{locale}/account/bookings/new` dùng `BookingForm` trong tài khoản. Từ chi tiết tour, form nhận mã tour, ngày khởi hành và số khách qua URL, kể cả sau đăng nhập. Đơn giá được tính lại từ catalog theo ngày đã chọn; tạm tính gồm cả người lớn và trẻ em.
+Route `/{locale}/bookings/request`. Khách vãng lai gửi được yêu cầu từ chi tiết tour. Server đọc mã tour, ngày, số khách và tính lại đơn giá từ catalog. API mẫu kiểm tra lại ngày và sức chứa khi gửi. Người đã đăng nhập được điền trước liên hệ; phiếu tóm tắt xuất hiện trước form trên màn nhỏ. Form tạo/sửa trong tài khoản vẫn dùng route riêng.
 
 ## Bố cục và component
 
 Bên trái là liên kết quay lại tour, họ tên, điện thoại, email, ghi chú, checkbox đồng ý và nút gửi. Phiếu bên cạnh ghi tour, ngày, đơn vị, số lượng × đơn giá từng nhóm và tạm tính.
 
-Thành phần liên quan: `BookingForm`, `TextField`, `TextareaField`, `Panel`, `Price`, `Callout`.
+Thành phần liên quan: `ReservationRequest`, `TextField`, `TextareaField`, `ReservationContactForm`, `KeyValueList`, `PriceTotal`.
 
 ## Hành vi và nghiệp vụ
 

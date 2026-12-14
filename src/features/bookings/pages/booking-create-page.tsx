@@ -25,7 +25,7 @@ export function BookingCreatePage({ initialValues }: { initialValues?: Partial<B
         onSubmit={(values) => mutation.mutateAsync(values)}
         onSaved={(booking) => {
           toast.success(t("toast.created", { code: booking.code }));
-          router.push("/account/bookings");
+          router.push("/bookings/sent");
         }}
       />
     </>

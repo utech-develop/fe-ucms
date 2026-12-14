@@ -34,7 +34,8 @@
     "homeLabel": "Ovenote Travel, home",
     "destinations": "Destinations",
     "guides": "Travel guides",
-    "operators": "Operators"
+    "operators": "Operators",
+    "lookupShort": "Lookup"
   },
   "footer": {
     "about": "Tours on Ovenote are listed by verified travel companies. Ovenote takes your booking request and passes it to the company, which calls you to confirm.",
@@ -347,7 +348,7 @@
     "adultAge": "Ages 12 and up",
     "childAge": "Ages 5–11 · {price}",
     "over": "Only {seats} seats remain. Reduce your group size or choose another date.",
-    "request": "Request a reservation",
+    "request": "Continue to reservation",
     "followup": "No payment is due now. The operator will call within two working hours to confirm.",
     "empty": "No departures are currently open for booking.",
     "shortcut": "View dates and book"
@@ -368,8 +369,40 @@
     "partnerHelp": "Contact the travel portal about listing your tours."
   },
   "reservation": {
+    "request": "Reservation request",
+    "sent": "Reservation request sent",
+    "lookup": "Look up a reservation",
+    "lookupHint": "Enter your reservation code and the phone number used to book.",
+    "code": "Reservation code",
     "phone": "Phone number",
-    "name": "Full name"
+    "submit": "Send reservation request",
+    "agree": "I agree to share my contact details with {operator} and have read the cancellation policy.",
+    "name": "Full name",
+    "email": "Email (optional)",
+    "note": "Notes (optional)",
+    "back": "Back to tour",
+    "choose": "Select a tour and departure date to continue.",
+    "find": "Find a tour",
+    "missing": "No reservation matches both the code and phone number.",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "copyFail": "Select the code to copy it manually.",
+    "wait": "The operator will call within two working hours. No payment is due yet.",
+    "hold": "Seats are held for 24 hours after confirmation. Save your code for lookup.",
+    "step0": "Request received",
+    "step1": "Seats confirmed",
+    "step2": "Deposit received",
+    "step3": "QR ticket received",
+    "transfer": "Use your reservation code when following the operator’s payment instructions.",
+    "invalid": "This departure is closed or your group exceeds the seats available. Please choose again.",
+    "demo": "Try sample data: OVN-1002 · 0912345678",
+    "group": "{adults} adults · {children} children",
+    "memory": "This demo keeps new requests in this browser tab until you reload.",
+    "trips": "My trips",
+    "optional": "Contact the operator to change the date or cancel.",
+    "cancelled": "Reservation cancelled",
+    "contact": "Contact {operator}",
+    "summary": "Trip summary"
   },
   "profile": {
     "title": "Contact profile",

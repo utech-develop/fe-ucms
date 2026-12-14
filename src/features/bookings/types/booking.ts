@@ -22,6 +22,7 @@ export type Booking = {
   note: string | null;
   totalPrice: number;
   status: BookingStatus;
+  progressStep?: 0 | 1 | 2 | 3;
   createdAt: string;
   updatedAt: string;
 };
@@ -59,7 +60,7 @@ export function createBookingSchema(t: ValidationT) {
       children: rules.int(t, 0, MAX_GUESTS),
       contactName: rules.requiredText(t, 100),
       contactPhone: rules.phoneVn(t),
-      contactEmail: rules.email(t),
+      contactEmail: z.union([z.literal(""), rules.email(t)]),
       note: rules.optionalText(t, 500),
     })
     .refine((values) => values.adults + values.children <= MAX_GUESTS, {

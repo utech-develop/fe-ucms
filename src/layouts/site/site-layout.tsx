@@ -28,7 +28,10 @@ async function SiteHeader() {
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <Button asChild variant="outline" size="xl" className="max-[760px]:h-10 max-[760px]:px-3.5">
-            <Link href="/account/bookings">{t("lookupBooking")}</Link>
+            <Link href="/bookings/lookup" aria-label={t("lookupBooking")}>
+              <span className="sm:hidden">{t("lookupShort")}</span>
+              <span className="hidden sm:inline">{t("lookupBooking")}</span>
+            </Link>
           </Button>
           <Suspense>
             <LanguageSwitcher />
@@ -57,7 +60,7 @@ async function SiteFooter() {
         <div className="flex flex-col gap-1.5 text-sm">
           <b className="text-foreground">{t("support")}</b>
           <span>{t("hotline", { phone: siteConfig.hotline })}</span>
-          <TextLink href="/account/bookings">{t("lookupBooking")}</TextLink>
+          <TextLink href="/bookings/lookup">{t("lookupBooking")}</TextLink>
           <TextLink href="/privacy">{t("privacy")}</TextLink>
         </div>
       </div>
