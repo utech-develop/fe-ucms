@@ -1,6 +1,6 @@
 # Ánh xạ API backend (customer) với FE
 
-Khảo sát ngày **16/12/2026** trên `https://api.lienketstudio.io.vn`, nhóm Swagger "1. Du lịch và sự kiện (customer)" (`/v3/api-docs/travel-customer`, 11 endpoint, không khai báo `securitySchemes`). Quyết định nối: [ADR 0013](../decisions/0013-backend-customer-api-incremental.md). Độ phủ yêu cầu: [fe-coverage](fe-coverage.md).
+Khảo sát ngày **16/12/2026** trên `https://api.lienketstudio.io.vn`, nhóm Swagger "1. Du lịch và sự kiện (customer)" (`/v3/api-docs/travel-customer`, 11 endpoint, không khai báo `securitySchemes`; ngày 18/12/2026 vẫn 11 endpoint, không đổi). Nhóm "Doanh nghiệp (customer)" xem mục riêng bên dưới. Quyết định nối: [ADR 0013](../decisions/0013-backend-customer-api-incremental.md). Độ phủ yêu cầu: [fe-coverage](fe-coverage.md).
 
 Mọi danh sách đang trả `[]`. Phần đã nối chỉ đọc từ backend, không còn dữ liệu mẫu (cập nhật 17/12/2026, [ADR 0013](../decisions/0013-backend-customer-api-incremental.md)), nên đến khi backend có dữ liệu, trang điểm đến và cẩm nang hiện trạng thái trống. Kiểm thử đầy đủ chỉ làm được với backend giả cục bộ (xem mục cuối).
 
@@ -23,6 +23,26 @@ Mọi danh sách đang trả `[]`. Phần đã nối chỉ đọc từ backend, 
 | (không có)                        | Sửa và huỷ yêu cầu                                                | Thiếu      | Chỉ có `PATCH /bookings/{code}/status` ở nhóm admin                                                                                                             |
 | (không có)                        | Đăng nhập                                                         | Thiếu      | Không có trong bất kỳ nhóm nào đã khảo sát                                                                                                                      |
 | (không có)                        | Sự kiện cho khách                                                 | Thiếu      | Chỉ có ở nhóm admin. Ngoài phạm vi app này theo [ADR 0010](../decisions/0010-customer-only-app.md)                                                              |
+
+## Nhóm "Doanh nghiệp (customer)": không nối
+
+Khảo sát ngày **18/12/2026**, nhóm Swagger "3. Doanh nghiệp (customer)" (`/v3/api-docs/organization-customer`, 5 endpoint, không khai báo `securitySchemes`, chỉ khai báo phản hồi 200). Nhóm này phục vụ doanh nghiệp và nhân viên của họ, không có endpoint nào đọc danh sách hay hồ sơ đơn vị lữ hành, nên không cấp dữ liệu cho màn [Danh sách đơn vị lữ hành](../screens/don-vi-lu-hanh.md) và [Hồ sơ đơn vị lữ hành](../screens/ho-so-don-vi.md) (nguồn đó vẫn là `GET /travel-companies/{slug}` ở nhóm Du lịch).
+
+| Endpoint                                                      | Nghiệp vụ                        | Mã yêu cầu             | Trạng thái | Lý do                                                                                                                                           |
+| ------------------------------------------------------------- | -------------------------------- | ---------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /companies`                                             | Đăng ký doanh nghiệp             | SYS-4.1-03, ORG-3.1-01 | Chưa nối   | Ngoài phạm vi app khách ([ADR 0010](../decisions/0010-customer-only-app.md)); không có màn tương ứng; nhận `actorUserId` từ client              |
+| `GET /companies/plans`                                        | Danh sách gói và hạn mức         | ORG-3.4-01             | Chưa nối   | Hạn mức gói thuộc app quản lý; không màn nào của web khách dùng. Hiện trả `[]`                                                                  |
+| `POST /companies/{companyId}/invitations/accept`              | Nhân viên nhận lời mời           | ORG-3.2-01             | Chưa nối   | Việc của nhân viên (app quản lý hoặc mobile); nhận `actorUserId` từ client                                                                      |
+| `POST /companies/{companyId}/employees/{employeeId}/requests` | Nhân viên gửi đơn từ (nghỉ phép) | ORG-3.2-05             | Chưa nối   | Việc của nhân viên; theo spec không có xác thực nên có thể gửi đơn thay nhân viên bất kỳ (chưa thử gọi vì là endpoint ghi)                      |
+| `POST /companies/{companyId}/employees/{employeeId}/clock`    | Nhân viên chấm công vào hoặc ra  | ORG-3.2-03             | Chưa nối   | Việc của nhân viên; theo spec không có xác thực nên có thể chấm công thay nhân viên bất kỳ, làm sai bảng công (chưa thử gọi vì là endpoint ghi) |
+
+Lý do chung: các mã ORG-3.x đã ghi "Ngoài phạm vi repo" trong [fe-coverage](fe-coverage.md), và ADR 0010 nêu yêu cầu dạng "thêm màn hình cho nhân viên/đại lý" thuộc app admin. Bốn endpoint ghi nhận danh tính từ client (`actorUserId`, `employeeId` trên đường dẫn) mà không có xác thực, trái quy ước "không gọi endpoint nhận danh tính từ client" của [ADR 0013](../decisions/0013-backend-customer-api-incremental.md).
+
+Đề nghị backend nếu app quản lý hoặc mobile sẽ dùng nhóm này:
+
+- Xác thực bằng token và lấy `actorUserId`, `employeeId` từ token, không từ body hay đường dẫn.
+- Khai báo giá trị hợp lệ của `LeaveFormRequest.kind` và `PunchRequest.action`, và các phản hồi lỗi 400, 401, 403, 404.
+- Nếu muốn web khách có trang đăng ký doanh nghiệp hoặc bảng giá gói thì cần chốt thêm với chủ dự án (đổi ranh giới của ADR 0010, viết ADR mới) trước khi nối.
 
 ## Ánh xạ trường đã nối
 
