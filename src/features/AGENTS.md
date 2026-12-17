@@ -12,7 +12,7 @@ Mỗi nghiệp vụ một thư mục. Mẫu chuẩn là `bookings`; làm feature
 ```
 
 - Chỉ import file trong chính feature, `@/shared/*`, `@/locales/*`, `@/mock-data/*`. Hai feature cần chung một thứ thì chuyển nó xuống `src/shared` (dữ liệu mẫu dùng chung thì đặt ở `src/mock-data`).
-- Chưa có backend: chỉ các hàm trong `api/` mới đọc `src/mock-data`; component và page gọi các hàm đó, không import dữ liệu mẫu trực tiếp. Hàm giữ dạng async, trả `Page<T>` (dùng `paginate`) và ném `ApiError` như một API thật, để sau này chỉ thay thân hàm.
+- Chỉ các hàm trong `api/` mới đọc `src/mock-data` hoặc gọi backend; component và page gọi các hàm đó, không import dữ liệu mẫu hay `shared/api/travel.server.ts` trực tiếp. Hàm giữ dạng async, trả `Page<T>` (dùng `paginate`) và ném `ApiError` như một API thật. Phần đã nối backend chỉ gọi backend (xoá dữ liệu mẫu tương ứng, không để hai nguồn chạy song song) và đổi dữ liệu backend sang kiểu của feature trong chính hàm đó (mẫu `home/api/home.server.ts`); phần chưa nối giữ nguyên dữ liệu mẫu (ADR 0013).
 - Trang công khai cần SEO render ở server: page `async` gọi `api/<x>.server.ts`, form GET và link phân trang (mẫu `tours`). Trang sau đăng nhập render ở client (mẫu `bookings`); dữ liệu thay đổi ở client chỉ nằm trong bộ nhớ trình duyệt, mất khi tải lại trang.
 - Ở client, dữ liệu chỉ qua TanStack Query: key dạng `["bookings", "list", params]`, mutation xong thì `invalidateQueries` key gốc. Không chép dữ liệu API vào `useState`.
 - Danh sách client: `useListUrlState` + `DataTable`, lọc, sắp xếp, phân trang trong hàm `api/`, trạng thái nằm trên URL.

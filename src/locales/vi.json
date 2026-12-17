@@ -366,6 +366,7 @@
     "contact": "Gọi {phone}",
     "filter": "Lọc tour tại điểm đến",
     "empty": "Chưa có tour ở đây.",
+    "emptyList": "Chưa có nội dung để hiển thị.",
     "browse": "Xem tất cả",
     "mapHint": "Đến tận nơi, check-in và lưu dấu hành trình trên bản đồ Việt Nam.",
     "verifiedInfo": "Hồ sơ từng đơn vị có địa bàn hoạt động, hotline, các tour đang mở và thông tin xác minh giấy phép.",

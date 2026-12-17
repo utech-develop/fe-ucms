@@ -366,6 +366,7 @@
     "contact": "Call {phone}",
     "filter": "Filter tours here",
     "empty": "No tours available here yet.",
+    "emptyList": "There is nothing to show yet.",
     "browse": "View all",
     "mapHint": "Check in at places you visit and follow your journey across Vietnam.",
     "verifiedInfo": "Operator profiles include their location, hotline, available tours and licence verification.",

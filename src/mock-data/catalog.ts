@@ -1,15 +1,16 @@
 /**
- * Sample catalogue shown on the public pages: tours, destinations, travel
- * operators and guide posts. There is no backend yet; features import these
- * arrays directly. Data only, no app imports.
+ * Sample catalogue for what the backend cannot serve yet: tours and travel operators.
+ * Destinations and guides are not here: they come only from the backend (ADR 0013).
+ * Features import these arrays directly. Data only, no app imports.
  */
 export type MockDeparture = { date: string; seatsLeft: number; pricePerAdult?: number };
 
 export type MockTour = {
   id: string;
   name: string;
-  /** Province shown on cards. */
+  /** Province, shown on cards when the backend has no destination with this `destinationId`. */
   destination: string;
+  /** Slug of a backend destination: the backend's slugs must match these ids (ADR 0013). */
   destinationId: string;
   category: string;
   departureFrom: string;
@@ -26,8 +27,6 @@ export type MockTour = {
   departures: MockDeparture[];
 };
 
-export type MockDestination = { id: string; name: string; intro: string; area: string };
-
 export type MockOperator = {
   id: string;
   name: string;
@@ -39,71 +38,6 @@ export type MockOperator = {
   licenceVerified: boolean;
   brandColor: string;
 };
-
-export type MockPost = {
-  id: string;
-  title: string;
-  destinationId: string;
-  category: string;
-  publishedAt: string;
-  readingMinutes: number;
-  paragraphs: string[];
-  summary: string;
-};
-
-/** Most booked first. */
-export const destinations: MockDestination[] = [
-  {
-    id: "halong",
-    intro: "Vịnh với gần hai nghìn đảo đá vôi, đi du thuyền, chèo kayak hang Luồn, ngủ đêm trên vịnh.",
-    name: "Hạ Long",
-    area: "Quảng Ninh",
-  },
-  {
-    id: "sapa",
-    intro: "Ruộng bậc thang, bản làng người Mông, Dao và đỉnh Fansipan. Đẹp nhất mùa lúa chín tháng 9.",
-    name: "Sa Pa",
-    area: "Lào Cai",
-  },
-  {
-    id: "hoian",
-    intro: "Phố cổ đèn lồng, chùa Cầu, làng gốm Thanh Hà và biển An Bàng cách 4 km.",
-    name: "Hội An",
-    area: "Quảng Nam",
-  },
-  {
-    id: "dalat",
-    intro: "Thành phố cao nguyên mát quanh năm, đồi thông, hồ Tuyền Lâm và chợ đêm.",
-    name: "Đà Lạt",
-    area: "Lâm Đồng",
-  },
-  {
-    id: "phuquoc",
-    intro: "Đảo ngọc với bãi Sao, cáp treo Hòn Thơm, làng chài Hàm Ninh và hoàng hôn Dinh Cậu.",
-    name: "Phú Quốc",
-    area: "Kiên Giang",
-  },
-  {
-    id: "hanoi",
-    intro: "Hồ Gươm, phố cổ 36 phố phường, Văn Miếu và ẩm thực đường phố.",
-    name: "Hà Nội",
-    area: "Hà Nội",
-  },
-  {
-    id: "ninhbinh",
-    intro: "Đi thuyền qua Tràng An và ngắm Tam Cốc từ Hang Múa.",
-    name: "Ninh Bình",
-    area: "Ninh Bình",
-  },
-  { id: "hue", intro: "Khám phá Đại Nội, lăng tẩm và sông Hương.", name: "Huế", area: "Thừa Thiên Huế" },
-  {
-    id: "cantho",
-    intro: "Khởi hành sớm đến chợ nổi Cái Răng và những miệt vườn ven sông.",
-    name: "Cần Thơ",
-    area: "Cần Thơ",
-  },
-  { id: "hagiang", intro: "Qua đèo Mã Pí Lèng, cao nguyên đá và phố cổ Đồng Văn.", name: "Hà Giang", area: "Hà Giang" },
-];
 
 export const operators: MockOperator[] = [
   {
@@ -149,62 +83,6 @@ export const operators: MockOperator[] = [
     about: "Tour miền Trung và Tây Nguyên, nhận đoàn công ty và MICE.",
     licenceVerified: true,
     brandColor: "#9A6416",
-  },
-];
-
-export const posts: MockPost[] = [
-  {
-    id: "mua-lua-sapa",
-    paragraphs: [
-      "Lao Chải và Tả Van phù hợp cho một buổi đi bộ dài giữa ruộng bậc thang. Hỏi hướng dẫn viên về tình trạng đường và thời điểm gặt trước khi chọn ngày đi.",
-      "Nếu muốn kết hợp Fansipan, dành riêng một ngày cho cáp treo. Mang giày bám tốt và áo khoác nhẹ cho buổi sáng.",
-    ],
-    title: "Mùa lúa chín Sa Pa: đi tháng nào, ở bản nào",
-    destinationId: "sapa",
-    category: "Mùa đẹp",
-    publishedAt: "2026-12-05",
-    readingMinutes: 6,
-    summary:
-      "Lúa ở Lao Chải, Tả Van chín vàng từ giữa tháng 9 đến đầu tháng 10. Đây là mấy điều nên biết trước khi đặt tour.",
-  },
-  {
-    id: "an-gi-hoian",
-    paragraphs: [
-      "Bắt đầu buổi sáng với bánh bao bánh vạc, dành bữa trưa cho cơm gà và ghé hàng chè khi đi bộ qua phố cổ.",
-      "Chọn các điểm ăn gần nhau để dành thời gian cho chùa Cầu và bờ sông. Hỏi giá và khẩu phần trước khi gọi cho cả nhóm.",
-    ],
-    title: "Ăn gì ở Hội An ngoài cao lầu và bánh mì",
-    destinationId: "hoian",
-    category: "Ẩm thực",
-    publishedAt: "2026-12-02",
-    readingMinutes: 5,
-    summary: "Cơm gà, bánh bao bánh vạc, chè bắp Cẩm Nam… và giờ nào quán mở để không đi hụt.",
-  },
-  {
-    id: "du-thuyen-halong",
-    paragraphs: [
-      "So tuyến tham quan trước khi so hạng cabin. Hỏi nhà tổ chức tên hang, thời gian chèo kayak và vị trí tàu neo qua đêm.",
-      "Kiểm tra các bữa ăn, phí tham quan, đồ uống và phụ thu phòng đơn trong phần giá bao gồm. Đối chiếu giờ xe đón với giờ trở về Hà Nội.",
-    ],
-    title: "Chọn du thuyền Hạ Long: vịnh Hạ Long hay Lan Hạ?",
-    destinationId: "halong",
-    category: "Kinh nghiệm",
-    publishedAt: "2026-11-28",
-    readingMinutes: 7,
-    summary: "Lan Hạ vắng hơn, nước trong hơn nhưng đi xa hơn. So sánh hai tuyến để chọn tour phù hợp.",
-  },
-  {
-    id: "phuquoc-mua-kho",
-    paragraphs: [
-      "Dành một ngày cho hành trình cano và một buổi cho bãi Sao. Trước khi đi, kiểm tra với đơn vị tổ chức về điều kiện biển và lịch cáp treo.",
-      "Chuẩn bị túi khô, đồ thay và nước uống. Nếu đi cùng trẻ, hỏi về áo phao đúng cỡ và thời gian di chuyển giữa các đảo.",
-    ],
-    title: "Phú Quốc mùa khô: từ tháng 11 đến tháng 4",
-    destinationId: "phuquoc",
-    category: "Mùa đẹp",
-    publishedAt: "2026-11-24",
-    readingMinutes: 4,
-    summary: "Biển êm, trời trong, đúng mùa lặn ngắm san hô ở Nam đảo.",
   },
 ];
 

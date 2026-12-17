@@ -11,6 +11,7 @@ import { VerifiedBadge } from "@/shared/ui/verified-badge";
 import { Monogram } from "@/shared/ui/monogram";
 import { SectionHeader } from "@/shared/ui/section";
 import { Chip } from "@/shared/ui/chip";
+import { EmptyState } from "@/shared/ui/feedback/states";
 import { formatDate } from "@/shared/utils/format";
 import { homeServerApi } from "../api/home.server";
 import { PostCard } from "../components/post-card";
@@ -21,8 +22,16 @@ const grid = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3";
 export type Directory = "destinations" | "guides" | "operators";
 
 export async function DirectoryPage({ kind, category }: { kind: Directory; category?: string }) {
-  const [t, data] = await Promise.all([getTranslations(), homeServerApi.directory()]);
-  const categories = [...new Set(data.posts.map((p) => p.category))];
+  // Only the list this page shows is read: destinations and guides may come from the backend.
+  const [t, destinations, posts, operators] = await Promise.all([
+    getTranslations(),
+    kind === "destinations" ? homeServerApi.destinations() : [],
+    kind === "guides" ? homeServerApi.guides() : [],
+    kind === "operators" ? homeServerApi.operators() : [],
+  ]);
+  const categories = [...new Set(posts.map((p) => p.category).filter(Boolean))];
+  const visiblePosts = posts.filter((p) => !categories.includes(category ?? "") || p.category === category);
+  const isEmpty = { destinations, operators, guides: visiblePosts }[kind].length === 0;
   return (
     <>
       <PageHeader
@@ -38,21 +47,23 @@ export async function DirectoryPage({ kind, category }: { kind: Directory; categ
           ))}
         </div>
       )}
-      <div className={grid}>
-        {kind === "destinations"
-          ? data.destinations.map((d) => (
-              <MediaCard key={d.id} href={`/destinations/${d.id}`} media={<Scene destinationId={d.id} uid={d.id} />}>
-                <MediaCardTitle>{d.name}</MediaCardTitle>
-                <p>{t("home.destinationMeta", { count: d.tourCount, area: d.area })}</p>
-                <p className="text-muted-foreground">{d.intro}</p>
-              </MediaCard>
-            ))
-          : kind === "operators"
-            ? data.operators.map((o) => <OperatorCard key={o.id} operator={o} />)
-            : data.posts
-                .filter((p) => !categories.includes(category ?? "") || p.category === category)
-                .map((p, i) => <PostCard key={p.id} post={p} index={i} />)}
-      </div>
+      {isEmpty ? (
+        <EmptyState boxed title={t("directory.emptyList")} />
+      ) : (
+        <div className={grid}>
+          {kind === "destinations"
+            ? destinations.map((d) => (
+                <MediaCard key={d.id} href={`/destinations/${d.id}`} media={<Scene destinationId={d.id} uid={d.id} />}>
+                  <MediaCardTitle>{d.name}</MediaCardTitle>
+                  <p>{t("home.destinationMeta", { count: d.tourCount, area: d.area })}</p>
+                  <p className="text-muted-foreground">{d.intro}</p>
+                </MediaCard>
+              ))
+            : kind === "operators"
+              ? operators.map((o) => <OperatorCard key={o.id} operator={o} />)
+              : visiblePosts.map((p, i) => <PostCard key={p.id} post={p} index={i} />)}
+        </div>
+      )}
       {kind === "operators" && (
         <Callout
           title={t("directory.partner")}
@@ -69,10 +80,9 @@ export async function DirectoryPage({ kind, category }: { kind: Directory; categ
   );
 }
 export async function directoryItem(kind: Directory, id: string) {
-  const data = await homeServerApi.directory();
-  if (kind === "guides") return data.posts.find((p) => p.id === id);
-  if (kind === "operators") return data.operators.find((p) => p.id === id);
-  return data.destinations.find((p) => p.id === id);
+  if (kind === "guides") return homeServerApi.guide(id);
+  if (kind === "operators") return (await homeServerApi.operators()).find((o) => o.id === id) ?? null;
+  return homeServerApi.destination(id);
 }
 export async function DirectoryDetail({ kind, id }: { kind: Directory; id: string }) {
   const [t, item] = await Promise.all([getTranslations(), directoryItem(kind, id)]);
@@ -104,7 +114,9 @@ export async function DirectoryDetail({ kind, id }: { kind: Directory; id: strin
       ) : (
         <section className="grid items-center gap-6 md:grid-cols-2">
           <div className="space-y-3">
-            <p className="text-sm font-semibold text-primary">{"category" in item ? item.category : item.area}</p>
+            {("category" in item ? item.category : item.area) && (
+              <p className="text-sm font-semibold text-primary">{"category" in item ? item.category : item.area}</p>
+            )}
             <PageHeader title={title} description={"summary" in item ? item.summary : item.intro} />
             {"publishedAt" in item && (
               <p className="text-muted-foreground">
@@ -127,8 +139,8 @@ export async function DirectoryDetail({ kind, id }: { kind: Directory; id: strin
       )}
       {"paragraphs" in item && (
         <article className="mx-auto max-w-prose space-y-4 py-4 text-lg leading-relaxed">
-          {item.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
+          {item.paragraphs.map((p, index) => (
+            <p key={index}>{p}</p>
           ))}
         </article>
       )}

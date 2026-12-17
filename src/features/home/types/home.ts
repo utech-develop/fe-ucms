@@ -26,6 +26,12 @@ export type HomePost = {
   summary: string;
 };
 
+/** A destination on its directory page and detail page. `id` is the URL code (the backend slug). */
+export type DirectoryDestination = HomeDestination & { intro: string };
+
+/** A guide article. `category` and `destinationId` are empty when the article has none. */
+export type Guide = HomePost & { destinationName?: string; paragraphs: string[] };
+
 export type HomeOperator = {
   id: string;
   name: string;
