@@ -38,7 +38,7 @@ Thương hiệu hiển thị hiện là tạm ("Ovenote Du lịch", lấy từ p
 
 ## 2. Chức năng chính
 
-Chỉ liệt kê những gì đã chạy được trong code. Chưa có backend: mọi dữ liệu lấy từ dữ liệu mẫu trong `src/mock-data` (xem [mục 15](#15-dữ-liệu-mẫu-mockdata)).
+Chỉ liệt kê những gì đã chạy được trong code. Backend mới nối điểm đến và cẩm nang (bắt buộc đặt `API_BASE_URL`, hai phần này không còn dữ liệu mẫu); mọi dữ liệu còn lại lấy từ dữ liệu mẫu trong `src/mock-data` (xem [mục 15](#15-dữ-liệu-mẫu-mockdata) và [ADR 0013](docs/decisions/0013-backend-customer-api-incremental.md)).
 
 ### Trang chủ (`features/home`)
 
@@ -114,7 +114,7 @@ Không có thư viện quản lý state toàn cục (Redux, Zustand…): dữ li
 
 ### Tổng quan
 
-Ứng dụng chia theo **feature** trên nền Next.js App Router. Chưa có backend và không có BFF: hàm trong `api/` của từng feature đọc thẳng dữ liệu mẫu trong `src/mock-data` ([ADR 0012](docs/decisions/0012-mock-data-no-bff.md)).
+Ứng dụng chia theo **feature** trên nền Next.js App Router. Không có BFF: hàm trong `api/` của từng feature đọc thẳng dữ liệu mẫu trong `src/mock-data` ([ADR 0012](docs/decisions/0012-mock-data-no-bff.md)) hoặc, với phần đã nối, chỉ gọi backend từ server (`API_BASE_URL` bắt buộc) qua `src/shared/api/http.server.ts` ([ADR 0013](docs/decisions/0013-backend-customer-api-incremental.md)).
 
 ```mermaid
 flowchart LR
@@ -238,12 +238,12 @@ Các thư mục `src/app`, `src/features`, `src/shared`, `src/shared/api`, `src/
 
 ## 6. Yêu cầu môi trường
 
-| Công cụ | Phiên bản                        | Ghi chú                                                                      |
-| ------- | -------------------------------- | ---------------------------------------------------------------------------- |
-| Node.js | 26 (theo `.nvmrc`), tối thiểu 24 | `engine-strict=true`: Node thấp hơn 24 sẽ bị từ chối khi cài                 |
-| pnpm    | 12.8.1                           | Bật bằng `corepack enable`; corepack tự dùng đúng bản trong `packageManager` |
-| Git     | Bản bất kỳ còn hỗ trợ            | Hook Husky được cài tự động khi `pnpm install`                               |
-| Backend | Không cần                        | Chưa có backend; dữ liệu lấy từ `src/mock-data`                              |
+| Công cụ | Phiên bản                        | Ghi chú                                                                                       |
+| ------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| Node.js | 26 (theo `.nvmrc`), tối thiểu 24 | `engine-strict=true`: Node thấp hơn 24 sẽ bị từ chối khi cài                                  |
+| pnpm    | 12.8.1                           | Bật bằng `corepack enable`; corepack tự dùng đúng bản trong `packageManager`                  |
+| Git     | Bản bất kỳ còn hỗ trợ            | Hook Husky được cài tự động khi `pnpm install`                                                |
+| Backend | Bắt buộc                         | Đặt `API_BASE_URL`: điểm đến và cẩm nang chỉ đọc từ backend; phần còn lại đọc `src/mock-data` |
 
 ## 7. Bắt đầu
 
@@ -287,11 +287,12 @@ pnpm dev
 
 Mọi biến được đọc **ở server** và kiểm tra bằng Zod lúc khởi động (`src/shared/config/env.server.ts`): thiếu hoặc sai thì app dừng với thông báo rõ ràng. Dự án không dùng `NEXT_PUBLIC_*`, nên cùng một bản build dùng được cho nhiều môi trường; cấu hình cần ở client được truyền từ server qua props.
 
-| Biến              | Mô tả                                                                                                                                     | Bắt buộc | Ví dụ                   |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------- |
-| `APP_ENV`         | `dev`, `staging` hoặc `production` (mặc định `dev`). Chỉ `production` cho robots index; `production` ẩn `/ui-kit` và gợi ý tài khoản demo | Không    | `dev`                   |
-| `NEXTAUTH_SECRET` | Khoá mã hoá cookie phiên, ít nhất 32 ký tự. Mỗi môi trường một khoá riêng                                                                 | Có       | _(sinh ngẫu nhiên)_     |
-| `NEXTAUTH_URL`    | Địa chỉ công khai của app, dùng cho đăng nhập, canonical, sitemap. Trên Vercel có thể bỏ trống                                            | Không    | `http://localhost:3000` |
+| Biến              | Mô tả                                                                                                                                                                                                                                                  | Bắt buộc | Ví dụ                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | --------------------------------- |
+| `APP_ENV`         | `dev`, `staging` hoặc `production` (mặc định `dev`). Chỉ `production` cho robots index; `production` ẩn `/ui-kit` và gợi ý tài khoản demo                                                                                                              | Không    | `dev`                             |
+| `NEXTAUTH_SECRET` | Khoá mã hoá cookie phiên, ít nhất 32 ký tự. Mỗi môi trường một khoá riêng                                                                                                                                                                              | Có       | _(sinh ngẫu nhiên)_               |
+| `NEXTAUTH_URL`    | Địa chỉ công khai của app, dùng cho đăng nhập, canonical, sitemap. Trên Vercel có thể bỏ trống                                                                                                                                                         | Không    | `http://localhost:3000`           |
+| `API_BASE_URL`    | Địa chỉ gốc của backend, không kèm đường dẫn. Thiếu hoặc sai dạng thì server báo lỗi cấu hình khi khởi động. Hiện chỉ điểm đến và cẩm nang đọc từ backend, không còn dữ liệu mẫu ([ADR 0013](docs/decisions/0013-backend-customer-api-incremental.md)) | Có       | `https://api.lienketstudio.io.vn` |
 
 Các môi trường:
 
@@ -419,7 +420,7 @@ Chưa tích hợp dịch vụ theo dõi lỗi. Hiện chỉ có `console.error` 
 
 ## 15. Dữ liệu mẫu (mockData)
 
-Chưa có backend, nên dự án không có BFF hay backend giả: hàm trong `api/` của feature đọc thẳng dữ liệu mẫu trong `src/mock-data` ([ADR 0012](docs/decisions/0012-mock-data-no-bff.md)).
+Dự án không có BFF hay backend giả: hàm trong `api/` của feature đọc thẳng dữ liệu mẫu trong `src/mock-data` ([ADR 0012](docs/decisions/0012-mock-data-no-bff.md)), hoặc gọi backend từ server cho phần đã nối ([ADR 0013](docs/decisions/0013-backend-customer-api-incremental.md)). Danh sách endpoint đã nối, còn thiếu: [backend-api-mapping](docs/requirements/backend-api-mapping.md).
 
 | File              | Nội dung                                                                 | Dùng ở                                    | Thay đổi được giữ                          |
 | ----------------- | ------------------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------ |
@@ -506,7 +507,7 @@ Dự án triển khai trên Vercel, không có Dockerfile.
 
 `ENABLE_EXPERIMENTAL_COREPACK=1` để Vercel dùng đúng pnpm 12.8.1 trong `packageManager`. Ở lần deploy đầu, xem log build để chắc chắn đúng phiên bản pnpm và Node.
 
-Chưa có backend nên mọi bản deploy đều chạy trên dữ liệu mẫu. Mật khẩu đổi trên server nằm trong bộ nhớ của từng instance serverless nên có thể bị đặt lại bất cứ lúc nào. Production (`APP_ENV=production`) không hiện gợi ý tài khoản demo nhưng tài khoản vẫn đăng nhập được: cần backend thật trước khi mở cho khách thật.
+Backend mới nối một phần ([ADR 0013](docs/decisions/0013-backend-customer-api-incremental.md)): điểm đến và cẩm nang chỉ đọc từ backend (phải đặt `API_BASE_URL` cho mọi bản deploy), còn tour, đặt chỗ, đơn vị lữ hành, khám phá và đăng nhập vẫn chạy trên dữ liệu mẫu. Backend gọi từ server nên không cần mở CORS cho domain của app. Mật khẩu đổi trên server nằm trong bộ nhớ của từng instance serverless nên có thể bị đặt lại bất cứ lúc nào. Production (`APP_ENV=production`) không hiện gợi ý tài khoản demo nhưng tài khoản vẫn đăng nhập được: cần backend thật trước khi mở cho khách thật.
 
 ## 20. Git workflow
 

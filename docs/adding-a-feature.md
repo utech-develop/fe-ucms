@@ -29,7 +29,7 @@ Quy tắc ranh giới (ESLint báo lỗi nếu vi phạm):
 
 ## 2. API
 
-Chưa có backend (ADR 0012): dữ liệu lấy từ `src/mock-data`.
+Dữ liệu lấy từ `src/mock-data` khi backend chưa có endpoint cho nghiệp vụ này (ADR 0012). Nếu backend đã có, xem `docs/requirements/backend-api-mapping.md` và ADR 0013 để nối theo mẫu `src/features/home/api/home.server.ts`.
 
 1. Thêm dữ liệu mẫu vào `src/mock-data/favorites.ts`: chỉ dữ liệu và kiểu, không import gì của app.
 2. Viết `favorites-api.ts` giống `bookings-api.ts`: hàm async đọc dữ liệu mẫu, lọc và sắp xếp, trả `Page<T>` bằng `paginate(rows, page, size)` (`@/shared/api/paginate`), ném `ApiError` khi lỗi (404, 409, 422 kèm `fieldErrors`). Thay đổi giữ trong bộ nhớ trình duyệt.

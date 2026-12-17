@@ -25,7 +25,7 @@ Tài liệu cho AI xếp theo tầng: file này là quy tắc chung, mỗi thư 
 
 ## Lệnh
 
-- `pnpm dev` (chưa có backend, dữ liệu lấy từ `src/mock-data`; tài khoản `demo` / `Demo@12345`), `pnpm build`
+- `pnpm dev` (cần `API_BASE_URL` trong `.env.local`: điểm đến và cẩm nang chỉ đọc từ backend, xem ADR 0013; phần còn lại lấy từ `src/mock-data`; tài khoản `demo` / `Demo@12345`), `pnpm build`
 - `pnpm lint` | `pnpm typecheck` | `pnpm format`
 - Xong việc khi: `pnpm lint && pnpm typecheck` đều qua. Đổi đăng nhập, danh sách hoặc tạo đặt chỗ thì chạy `pnpm dev` và thử lại luồng đó trên trình duyệt.
 
@@ -34,7 +34,7 @@ Tài liệu cho AI xếp theo tầng: file này là quy tắc chung, mỗi thư 
 Quy tắc có dấu (L) do lint chặn. Gặp lỗi lint thì sửa code theo thông báo, không tắt rule hay thêm `eslint-disable`.
 
 - (L) Feature không import feature khác; `src/app` chỉ import feature qua `index.ts`; `shared` không import lên trên; `src/mock-data` không import gì của app.
-- (L) Không gọi `fetch` trực tiếp. Chưa có backend: component lấy dữ liệu qua hàm trong `api/` của feature, các hàm này đọc `src/mock-data` (ADR 0012).
+- (L) Không gọi `fetch` trực tiếp. Component lấy dữ liệu qua hàm trong `api/` của feature; hàm đó đọc `src/mock-data` hoặc gọi backend qua `src/shared/api/http.server.ts` (file duy nhất được dùng `fetch`, chỉ chạy ở server). Phần đã nối chỉ đọc backend và không giữ dữ liệu mẫu song song; phần chưa nối đọc dữ liệu mẫu (ADR 0012, 0013).
 - (L) Không dùng `localStorage`/`sessionStorage`. Token chỉ nằm trong cookie httpOnly do next-auth quản lý.
 - (L) Không đọc `process.env` ngoài `src/shared/config`, không dùng `NEXT_PUBLIC_*`.
 - (L) `Link`, `useRouter`, `redirect` lấy từ `@/shared/i18n/navigation`, không lấy từ `next/link` hay `next/navigation`, để giữ ngôn ngữ trên URL.
@@ -53,7 +53,8 @@ Lý do đầy đủ nằm trong `docs/decisions/` (ADR). Muốn đổi một quy
 - ESLint 9 và TypeScript 6, không nâng lên ESLint 10 / TypeScript 7 (ADR 0005).
 - Không bật `cacheComponents`; `style-src 'unsafe-inline'` trong CSP (ADR 0003).
 - `src/proxy.ts` gọi next-intl với request gốc rồi chèn header nonce; đừng bọc request (ADR 0004). Middleware tên `proxy.ts` là quy ước Next 16.
-- Không có BFF và backend giả: feature đọc thẳng `src/mock-data`; mật khẩu tài khoản mock chỉ nằm ở server (`users.server.ts`) (ADR 0012).
+- Không có BFF và backend giả: feature đọc thẳng `src/mock-data` hoặc gọi backend từ server; mật khẩu tài khoản mock chỉ nằm ở server (`users.server.ts`) (ADR 0012, 0013).
+- Backend chỉ nối từng phần: hiện có điểm đến và cẩm nang. Chưa nối tour, đặt chỗ, đơn vị lữ hành, đăng nhập vì spec thiếu endpoint hoặc chưa có xác thực; đừng tự nối nửa vời, xem `docs/requirements/backend-api-mapping.md` (ADR 0013).
 - Chỉ phục vụ khách `customer`; việc của nhân viên, đối tác thuộc app admin (ADR 0010).
 
 ## Quy trình
