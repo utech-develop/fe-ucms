@@ -12,6 +12,11 @@ const serverEnvSchema = z.object({
   /** Public origin of this app, e.g. https://ucms.example.com. Vercel sets VERCEL_URL. */
   NEXTAUTH_URL: z.url().optional(),
   NEXTAUTH_SECRET: z.string().min(32, "NEXTAUTH_SECRET must be at least 32 characters"),
+  /**
+   * Origin of the backend, e.g. https://api.example.com (no path). Required: destinations
+   * and guides are read only from the backend, with no sample data behind them (ADR 0013).
+   */
+  API_BASE_URL: z.url({ error: "API_BASE_URL must be the backend origin, e.g. https://api.example.com" }),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

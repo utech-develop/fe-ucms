@@ -99,7 +99,7 @@ const projectRules = [
         {
           name: "fetch",
           message:
-            "Chưa có backend: lấy dữ liệu qua các hàm trong api/ của feature (đọc src/mock-data), không gọi fetch trực tiếp.",
+            "Lấy dữ liệu qua các hàm trong api/ của feature (backend qua src/shared/api/http.server.ts, hoặc src/mock-data khi chưa nối), không gọi fetch trực tiếp. Xem ADR 0013.",
         },
       ],
       "no-restricted-properties": [
@@ -146,6 +146,11 @@ const projectRules = [
   {
     files: ["src/shared/i18n/**"],
     rules: { "no-restricted-imports": "off" },
+  },
+  {
+    // The only place that calls the backend (ADR 0013): `fetch` is allowed here, storage stays blocked.
+    files: ["src/shared/api/http.server.ts"],
+    rules: { "no-restricted-globals": ["error", ...restrictedStorageGlobals] },
   },
 ];
 
