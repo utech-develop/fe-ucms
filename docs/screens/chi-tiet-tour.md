@@ -6,7 +6,7 @@ Cho khách kiểm tra chuyến, chi phí, nhà tổ chức và điều kiện h�
 
 [Mở màn trong prototype](https://claude.ai/artifact/X6BJ6QejPBzo2kRtBTuSRF#tour-halong-2n1d).
 
-Route công khai `/{locale}/tours/[id]` dùng mã tour của catalog. Mã không tồn tại trả về màn 404. Trang chủ và danh sách cùng mở route này. Tên nhà tổ chức mở hồ sơ. CTA giữ chỗ chuyển sang /bookings/request với tour, ngày, người lớn và trẻ em đã chọn.
+Route công khai `/{locale}/tours/[id]` dùng mã tour của catalog. Mã không tồn tại trả về màn 404. Tên điểm đến ở đường dẫn lấy từ backend theo `destinationId` của tour (ADR 0013); chưa có thì dùng tỉnh của chính tour, và trang không lỗi khi backend ngừng. Trang chủ và danh sách cùng mở route này. Tên nhà tổ chức mở hồ sơ. CTA giữ chỗ chuyển sang /bookings/request với tour, ngày, người lớn và trẻ em đã chọn.
 
 ## Bố cục và component
 
@@ -24,6 +24,6 @@ Khi mở từ thẻ, ưu tiên ngày trong tham số `departure`. Nếu ngày sa
 
 ## Tình huống nghiệm thu
 
-Đổi ngày ở bảng và ở hộp đặt, kiểm tra cùng lựa chọn và cùng giá. Thử vượt số chỗ, sau đó giảm khách và mở form. Form phải nhận đúng tour, ngày, đoàn và tổng tiền. Quy tắc cho trẻ dưới 5 tuổi chưa được prototype mô tả.
+Đổi ngày ở bảng và ở hộp đặt, kiểm tra cùng lựa chọn và cùng giá. Thử vượt số chỗ, sau đó giảm khách và mở form. Form phải nhận đúng tour, ngày, đoàn và tổng tiền. Quy tắc cho trẻ dưới 5 tuổi chưa được prototype mô tả. Khi backend chưa có điểm đến của tour, đường dẫn hiện tỉnh của tour; trang vẫn mở được.
 
 [Mục lục màn hình](README.md)

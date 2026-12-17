@@ -1,11 +1,37 @@
 import "server-only";
 
-import { destinations, operators, tours as mockTours, type MockTour } from "@/mock-data/catalog";
+import { cache } from "react";
+
+import { operators, tours as mockTours, type MockTour } from "@/mock-data/catalog";
 import { bookableDepartures } from "@/shared/utils/tour-pricing";
+import { isApiError } from "@/shared/api/api-error";
 import { paginate } from "@/shared/api/paginate";
+import { byDestinationOrder, travelApi } from "@/shared/api/travel.server";
 import type { ListParams, Page } from "@/shared/api/types";
 
 import { TOUR_FILTER_DEFAULTS, tourFilterQuery, type Tour, type TourFilters } from "../types/tour";
+
+/**
+ * Destinations come from the backend (ADR 0013); the tours are still sample data. A failed
+ * or empty answer must not take the tour pages down, so it gives no options and each tour
+ * shows its own province instead of the destination name.
+ */
+const loadDestinations = cache(async (): Promise<{ id: string; name: string }[]> => {
+  try {
+    const rows = await travelApi.destinations.list();
+    return [...rows].sort(byDestinationOrder).map((row) => ({ id: row.slug, name: row.name }));
+  } catch (error) {
+    console.error(
+      "[tours] destinations unavailable:",
+      isApiError(error) ? `${error.status} ${error.code}` : "unexpected error",
+    );
+    return [];
+  }
+});
+
+function destinationName(tour: MockTour, destinations: { id: string; name: string }[]): string {
+  return destinations.find((destination) => destination.id === tour.destinationId)?.name ?? tour.destination;
+}
 
 /** Lower case without Vietnamese diacritics, so "da lat" finds "Đà Lạt". */
 function normalize(text: string): string {
@@ -28,13 +54,13 @@ function matchesPrice(amount: number, price: string) {
   return true;
 }
 
-function toTour(tour: MockTour, month: string, price: string): Tour {
+function toTour(tour: MockTour, destinations: { id: string; name: string }[], month: string, price: string): Tour {
   const departure = bookableDepartures(tour.departures).find(
     (d) => d.date.startsWith(month) && matchesPrice(d.pricePerAdult ?? tour.pricePerAdult, price),
   );
   return {
     ...tour,
-    destination: destinations.find((d) => d.id === tour.destinationId)?.name ?? tour.destination,
+    destination: destinationName(tour, destinations),
     operator: operators.find((o) => o.id === tour.operatorId),
     departure,
     pricePerAdult: departure?.pricePerAdult ?? tour.pricePerAdult,
@@ -43,7 +69,8 @@ function toTour(tour: MockTour, month: string, price: string): Tour {
 
 /**
  * Public list, read on the server so search engines get the tours in the
- * HTML. Filters, sorts and pages the mock catalogue (`src/mock-data`).
+ * HTML. Filters, sorts and pages the mock catalogue (`src/mock-data`); only the
+ * destination names and the destination filter come from the backend.
  */
 export const toursServerApi = {
   async ids() {
@@ -54,19 +81,20 @@ export const toursServerApi = {
     if (!tour) return null;
     return {
       ...tour,
-      destination: destinations.find((d) => d.id === tour.destinationId)?.name ?? tour.destination,
+      destination: destinationName(tour, await loadDestinations()),
       operator: operators.find((o) => o.id === tour.operatorId),
     };
   },
   async filterOptions() {
     const months = mockTours.flatMap((tour) => bookableDepartures(tour.departures).map((d) => d.date.slice(0, 7)));
-    return { destinations, months: [...new Set(months)].sort() };
+    return { destinations: await loadDestinations(), months: [...new Set(months)].sort() };
   },
   async list(params: ListParams<TourFilters>): Promise<Page<Tour>> {
     const filters = tourFilterQuery(params.filters ?? TOUR_FILTER_DEFAULTS);
     const keyword = normalize(filters.keyword.trim());
 
-    let rows = mockTours.map((tour) => toTour(tour, filters.month, filters.price));
+    const destinations = await loadDestinations();
+    let rows = mockTours.map((tour) => toTour(tour, destinations, filters.month, filters.price));
     if (keyword) rows = rows.filter((tour) => normalize(`${tour.name} ${tour.destination}`).includes(keyword));
     if (filters.destination) rows = rows.filter((tour) => tour.destinationId === filters.destination);
     if (filters.month || filters.price) rows = rows.filter((tour) => tour.departure);
