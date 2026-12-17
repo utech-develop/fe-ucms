@@ -1,6 +1,6 @@
 # 0012. Bỏ backend giả (MSW) và BFF, dùng dữ liệu mẫu trực tiếp
 
-- Trạng thái: Đã chấp nhận
+- Trạng thái: Đã chấp nhận (một phần thay bởi [0013](0013-backend-customer-api-incremental.md): nối backend theo từng phần)
 - Ngày: 2026-12-11
 - Thay cho: [0001](0001-bff-and-httponly-session.md), [0006](0006-backend-adapter.md), [0007](0007-msw-backend-transport.md)
 
